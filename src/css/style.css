@@ -1728,3 +1728,4 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 .tv-felt:empty{ visibility:hidden; }
 /* 1.21.0 : les consignes sous la carte à l'aveugle restent lisibles sur la neige du décor */
 :root[data-deck="noel"] .hand-row.blind ~ p.muted{ position:relative; width:fit-content; max-width:100%; margin-left:auto !important; margin-right:auto !important; padding:3px 12px; border-radius:10px; background:rgba(8,20,16,0.82); color:#F6EFE2 !important; }
+.deck-choice .deck-peek{ flex-wrap:wrap; }

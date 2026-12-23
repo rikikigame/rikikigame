@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E1320"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rikiki"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0E1320;color:#EEF0F6}html{background:#0E1320}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>document.documentElement.classList.add('is-home')</script><title>Rikiki (Ascenseur, Oh Hell) : jeu de cartes en ligne gratuit</title>
+<meta name="theme-color" content="#0E1320"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rikiki"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0E1320;color:#EEF0F6}html{background:#0E1320}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>document.documentElement.classList.add('is-home');(function(r,d){var j=(d.getMonth()+1)*100+d.getDate(),s=(j>=1201||j<=106)?'noel':(j<300?'hiver':'');if(s){r.setAttribute('data-look','dark');r.setAttribute('data-season',s);r.setAttribute('data-deck','noel')}})(document.documentElement,new Date())</script><title>Rikiki (Ascenseur, Oh Hell) : jeu de cartes en ligne gratuit</title>
 <meta name="description" content="Rikiki (l'Ascenseur, Oh Hell), le jeu de cartes à plis et annonces : joue gratuitement en ligne avec tes amis ou contre des robots. Ligue, classement, mode vraies cartes, sans pub. Free online Rikiki / Oh Hell card game.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rikikigame.com/">
@@ -1741,6 +1741,7 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 .tv-felt:empty{ visibility:hidden; }
 /* 1.21.0 : les consignes sous la carte à l'aveugle restent lisibles sur la neige du décor */
 :root[data-deck="noel"] .hand-row.blind ~ p.muted{ position:relative; width:fit-content; max-width:100%; margin-left:auto !important; margin-right:auto !important; padding:3px 12px; border-radius:10px; background:rgba(8,20,16,0.82); color:#F6EFE2 !important; }
+.deck-choice .deck-peek{ flex-wrap:wrap; }
 </style>
 <a class="skip-link" href="#app">Aller au jeu</a>
 <main id="app" tabindex="-1"><div class="center-wrap"><span class="boot-suits" role="status" aria-label="Chargement du jeu">♠ ♥ ♣ ♦</span></div></main>
@@ -1786,7 +1787,7 @@ var prefillCode = '';
 //   MINEUR   = nouvelle fonction qui ne casse rien
 //   CORRECTIF= correction de bug
 // Les anciens numéros entiers (v1 à v79) valent 0.N.0 : toute version 1.x.x est donc « plus récente ».
-var APP_VERSION = '1.21.0';
+var APP_VERSION = '1.21.1';
 // 1.11.0 : le Mini casino (Casino de Fredo) est d'abord CACHÉ : il n'apparaît qu'avec le lien secret rikikigame.com/#casino (mémorisé sur l'appareil ; #casino-off le recache).
 // Pour le montrer à tout le monde : passer CASINO_PUBLIC à true et republier. Un ami peut rejoindre une partie de casino avec le code sans le lien secret.
 var CASINO_PUBLIC = true; // 1.12.0 : le casino est ouvert à tout le monde (mettre false pour le recacher : lien secret #casino)
@@ -3063,13 +3064,18 @@ function applyDeckTheme(){
 applyDeckTheme();
 function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
-  var peek = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}].map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + '<div class="card back peek"></div>';
+  var shown = deckTheme, sel = (screen==='entry' && SEASON) ? chosenDeck : deckTheme; // 1.21.1 : à l'accueil de saison, on coche et on montre le paquet CHOISI, pas le décor
+  var list = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}];
+  if(sel !== 'hallo') list.push({suit:'H',rank:'A'}); // 1.21.1 : l'as de JM Depauw
+  deckTheme = sel;
+  var peek = list.map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + (sel === shown ? '<div class="card back peek"></div>' : '');
+  deckTheme = shown;
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
-    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(deckTheme==='casino')+'"'+(deckTheme==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
-    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(deckTheme==='noel')+'"'+(deckTheme==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
-    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(deckTheme==='cafe')+'"'+(deckTheme==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
-    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(deckTheme==='hallo')+'"'+(deckTheme==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
-    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(deckTheme==='classic')+'"'+(deckTheme==='classic'?' class="on"':'')+'>Classique</button></span>'
+    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(sel==='casino')+'"'+(sel==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
+    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(sel==='noel')+'"'+(sel==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
+    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(sel==='cafe')+'"'+(sel==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
+    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(sel==='hallo')+'"'+(sel==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
+    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(sel==='classic')+'"'+(sel==='classic'?' class="on"':'')+'>Classique</button></span>'
     + '<span class="deck-peek" aria-hidden="true">'+peek+'</span></div>';
 }
 document.addEventListener('click', function(e){
@@ -7331,7 +7337,7 @@ function renderInner(){
   }catch(e){}
   // 1.20.0 : l'accueil suit la saison (sinon le paquet choisi) ; les mini-jeux gardent l'ambiance Casino ; en partie, le paquet choisi
   var inMini = screen==='game' && !!gameDoc && miniOn(gameDoc);
-  var showDeck = (screen==='entry' && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
+  var showDeck = ((screen==='entry' || screen==='loading' || screen==='no-identity') && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
   if(showDeck !== deckTheme){ deckTheme = showDeck; applyDeckTheme(); }
   renderIntroLayer();
   if(fatalError){ app.innerHTML = renderFatalError(); return; }

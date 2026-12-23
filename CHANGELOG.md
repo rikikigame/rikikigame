@@ -8,6 +8,11 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.21.1 — 23 décembre 2026
+- Correction : le décor du casino apparaissait pendant le chargement quand on avait choisi ce paquet. L'écran d'attente est maintenant à Noël (ou à l'hiver) dès la première image.
+- Correction : dans les réglages de l'accueil, « Noël » restait coché même quand un autre paquet était choisi.
+- L'as de cœur de JM Depauw est montré dans l'aperçu des paquets (sauf Halloween).
+
 ## 1.21.0 — 23 décembre 2026
 - En mémoire de JM Depauw : l'as de cœur de tous les paquets (sauf Halloween) porte un grand cœur avec un mot écrit à la main, « En mémoire de JM Depauw, le plus grand joueur… et tricheur de tous les temps ».
 - Correction : une barre vide restait affichée sous la table pendant le tour des autres joueurs.
