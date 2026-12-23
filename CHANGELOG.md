@@ -8,6 +8,9 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.22.2 — 23 décembre 2026
+- Le traîneau du père Noël passe en silence : le bruit de grelots est retiré.
+
 ## 1.22.1 — 23 décembre 2026
 - Correction : le décor du casino apparaissait encore au lancement, le temps de la connexion, quand ce paquet était choisi.
 - Tout le monde repasse au paquet de Noël au début des fêtes ; on peut en changer dans « Tes cartes ». Sans nouveau choix, celui d'avant revient le 7 janvier.
