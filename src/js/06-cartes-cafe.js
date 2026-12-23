@@ -204,7 +204,8 @@ function renderDeckChoice(){
   var list = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}];
   if(sel !== 'hallo') list.push({suit:'H',rank:'A'}); // 1.21.1 : l'as de JM Depauw
   deckTheme = sel;
-  var peek = list.map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + (sel === shown ? '<div class="card back peek"></div>' : '');
+  var peek = list.map(function(c){ return '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : '+esc(rankName(c.rank))+' de '+SUIT_NAME[c.suit]+'">'+cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' })+'</button>'; }).join('')
+    + (sel === shown ? '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : le dos des cartes"><div class="card back peek"></div></button>' : '');
   deckTheme = shown;
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
     + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(sel==='casino')+'"'+(sel==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
@@ -212,12 +213,32 @@ function renderDeckChoice(){
     + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(sel==='cafe')+'"'+(sel==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
     + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(sel==='hallo')+'"'+(sel==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
     + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(sel==='classic')+'"'+(sel==='classic'?' class="on"':'')+'>Classique</button></span>'
-    + '<span class="deck-peek" aria-hidden="true">'+peek+'</span></div>';
+    + '<span class="deck-peek">'+peek+'</span><small class="peek-hint">Touche une carte pour la voir en grand</small></div>';
 }
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action="deck-set"]') : null; if(!el) return;
   setDeckTheme(el.getAttribute('data-deck'));
 });
+// 1.22.0 : une carte de l'aperçu s'ouvre en grand (hors de #app : un nouvel affichage du jeu ne la ferme pas) ; on touche n'importe où, ou Échap, pour fermer
+var peekZoomFrom = null;
+function peekZoomClose(){
+  var z = document.getElementById('peek-zoom'); if(!z) return;
+  z.remove(); if(peekZoomFrom && peekZoomFrom.isConnected) peekZoomFrom.focus({ preventScroll:true }); peekZoomFrom = null;
+}
+function peekZoomOpen(btn){
+  peekZoomClose(); peekZoomFrom = btn;
+  var z = document.createElement('div'); z.id = 'peek-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', btn.getAttribute('aria-label') || '');
+  z.innerHTML = btn.innerHTML + '<button type="button" class="btn secondary">Fermer</button>'; // la carte déjà dessinée, seule sa taille change
+  z.addEventListener('click', function(e){ e.stopPropagation(); peekZoomClose(); });
+  document.body.appendChild(z); z.querySelector('.btn').focus({ preventScroll:true });
+}
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-action="peek-zoom"]') : null; if(el) peekZoomOpen(el);
+});
+document.addEventListener('keydown', function(e){
+  if(!document.getElementById('peek-zoom')) return;
+  if(e.key === 'Escape'){ e.stopPropagation(); peekZoomClose(); } else if(e.key === 'Tab') e.preventDefault(); // un seul bouton dans la fenêtre
+}, true);
 // 1.21.0 : en mémoire de JM Depauw. L'as de cœur de tous les paquets sauf Halloween : un grand cœur entier, avec le mot écrit à la main dedans (SVG dans la page : la police du jeu marche)
 var ACE_HEART_LINES = [['En mémoire de', 28, 9.5], ['JM Depauw', 41, 16], ['le plus grand joueur…', 51, 9.5], ['et tricheur', 59.5, 9.5], ['de tous', 68, 9.5], ['les temps', 75.5, 8]]; // [texte, hauteur, taille]
 function aceHeartHtml(){

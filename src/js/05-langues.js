@@ -71,6 +71,7 @@ var EN_SUIT = { 'Cœur':'Hearts', 'Carreau':'Diamonds', 'Pique':'Spades', 'Trèf
 var EN_RANK = { 'As':'Ace', 'Roi':'King', 'Dame':'Queen', 'Valet':'Jack' };
 var EN_MONTHS = { 'janv. – mars':'Jan – Mar', 'avr. – juin':'Apr – Jun', 'juil. – sept.':'Jul – Sep', 'oct. – déc.':'Oct – Dec' };
 var I18N_EN = { exact: {
+  "Touche une carte pour la voir en grand":"Tap a card to see it full size",
   "Mini-jeux":"Mini-games", "Casino de Fredo":"Fredo's Casino", "🎄 Noël":"🎄 Christmas", "❄️ Hiver":"❄️ Winter", "Décor d'hiver, nouvelles cartes, mini-jeux…":"Winter look, new cards, mini-games…",
   'Suppression en cours…': 'Deleting…',
   'Oui, supprimer pour toujours': 'Yes, delete forever',
