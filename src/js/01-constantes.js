@@ -6,7 +6,7 @@ var prefillCode = '';
 //   MINEUR   = nouvelle fonction qui ne casse rien
 //   CORRECTIF= correction de bug
 // Les anciens numéros entiers (v1 à v79) valent 0.N.0 : toute version 1.x.x est donc « plus récente ».
-var APP_VERSION = '1.19.0';
+var APP_VERSION = '1.20.0';
 // 1.11.0 : le Mini casino (Casino de Fredo) est d'abord CACHÉ : il n'apparaît qu'avec le lien secret rikikigame.com/#casino (mémorisé sur l'appareil ; #casino-off le recache).
 // Pour le montrer à tout le monde : passer CASINO_PUBLIC à true et republier. Un ami peut rejoindre une partie de casino avec le code sans le lien secret.
 var CASINO_PUBLIC = true; // 1.12.0 : le casino est ouvert à tout le monde (mettre false pour le recacher : lien secret #casino)
@@ -23,6 +23,13 @@ function casinoVisible(){
     return r.show;
   }catch(e){ return CASINO_PUBLIC; }
 }
+// 1.20.0 : habillage de saison, automatique chaque année (heure de Bruxelles, UTC+1 en hiver) : 'noel' du 1er décembre au 6 janvier, 'hiver' du 7 janvier à fin février, '' sinon
+function seasonAt(ms){
+  var d = new Date(ms + 3600000), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  if(m === 12 || (m === 1 && day <= 6)) return 'noel';
+  return m <= 2 ? 'hiver' : '';
+}
+var SEASON = seasonAt(Date.now());
 function parseVersion(s){
   s = String(s==null ? '' : s).trim();
   var m = s.match(/^(\d+)\.(\d+)\.(\d+)/);

@@ -89,7 +89,7 @@
       try{
         currentProfile = { key: 'essai_jetons', pseudo: 'Essai' }; socialOn = function(){ return true; }; loadLeague = async function(){}; myOnlineHistory = function(){ return hist; };
         try{ localStorage.removeItem('rikiki_wallet'); localStorage.removeItem('rikiki_wallet_meta'); }catch(e){}
-        walletMeta = { rescueDay: dayKeyNow(), winsPaid: null, gift: '' };
+        walletMeta = { rescueDay: dayKeyNow(), winsPaid: null, gamesPaid: 99, gift: '' };
         await walletSave(1000);
         var b0 = await myCasinoBank();
         ok('victoires Rikiki : la 1re fois, pas de jetons pour les victoires passées', b0 === 1000, String(b0));
@@ -473,24 +473,24 @@
       var dd = leagueTopDays(lkey, 'mA'), totalDays = (mb[1]-mb[0])/DAYMS;
       ok('jetons de départ : jours en 1re place = de la 3e partie à la fin du mois', Math.abs(dd.first - (totalDays-3)) < 0.01 && Math.abs(dd.top3 - dd.first) < 0.01 && Math.abs(dd.top10 - dd.first) < 0.01, JSON.stringify(dd));
       CASINO_GIFT = Object.assign({}, CASINO_GIFT, { until: 0 }); // le cadeau du jour ne doit pas fausser ces mesures
-      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gift: '' })); }catch(e){} 
+      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gamesPaid: 99, gift: '' })); }catch(e){} 
       var bankMe = await myCasinoBank(), rowMe = computeLeague(lkey, 'online').ranked.filter(function(r){ return r.id==='mA'; })[0];
       ok('jetons de départ : base = Elo du mois dernier (aucun bonus tant qu\'aucune partie ce mois-ci)', bankMe === Math.round(rowMe.elo) && casinoBonusFromDays(dd) > 0, bankMe+' / elo '+rowMe.elo);
       ok('jetons de départ : le bonus est plafonné', casinoBonusFromDays({ first:999, top3:999, top10:999 }) === CASINO_BONUS_MAX && casinoBonusFromDays({ first:0, top3:0, top10:0 }) === 0);
       var ckey = seasonOf(nowMs()), cm = monthBounds(ckey)[0]; league.games = [0, 1, 2].map(function(i){ return { id:'o_C_'+i, at: cm + 1 + i, season:ckey, mode:'online', rounds:5, players:[{ memberId:'mA', name:'Ana', rank:1, score:1 }, { memberId:'mB', name:'Bob', rank:2, score:0 }] }; }); // 3 victoires de suite au tout début du mois en cours
       var dCur = leagueTopDays(ckey, 'mA'), spent = (nowMs() - (cm + 3)) / DAYMS;
       ok('jetons de départ : le bonus compte le temps passé en haut du mois EN COURS, jusqu\'à maintenant', Math.abs(dCur.first - spent) < 0.05 && dCur.first > 0, JSON.stringify(dCur)+' / '+spent);
-      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gift: '' })); }catch(e){} 
+      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gamesPaid: 99, gift: '' })); }catch(e){} 
       ok('jetons de départ : sans classement du mois dernier, la base est 750 + le bonus du mois en cours', await myCasinoBank() === casinoBankFrom(CASINO_BASE_NEW, dCur), String(await myCasinoBank()));
       league.members = [{ id:'mX', name:'Zed', userId:'autre' }];
-      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gift: '' })); }catch(e){} 
+      try{ localStorage.removeItem('rikiki_wallet'); var wr0 = walletRef(); if(wr0) await wr0.delete(); localStorage.setItem('rikiki_wallet_meta', JSON.stringify({ rescueDay: dayKeyNow(), winsPaid: null, gamesPaid: 99, gift: '' })); }catch(e){} 
       ok('jetons de départ : sans fiche de ligue (invité, nouveau) = 750', await myCasinoBank() === CASINO_BASE_NEW);
       ok('jetons de départ : valeurs absentes ou folles = 750, bornes respectées', miniStartStack({ players:{ a:{}, b:{ bank:'x' }, c:{ bank:999999999 }, d:{ bank:1180 }, r:{ isBot:true, bank:3000 } } }, 'a') === 750 && miniStartStack({ players:{ b:{ bank:'x' } } }, 'b') === 750 && miniStartStack({ players:{ c:{ bank:999999999 } } }, 'c') === CASINO_BANK_MAX && miniStartStack({ players:{ d:{ bank:1180 } } }, 'd') === 1180 && miniStartStack({ players:{ r:{ isBot:true, bank:3000 } } }, 'r') === 750);
       league.games = lgG; league.members = lgM; league.loaded = lgL; loadLeague = llSave;
       var cv1 = casinoVisibleWith('#casino', null, false), cv2 = casinoVisibleWith('', '1', false), cv3 = casinoVisibleWith('', null, false), cv4 = casinoVisibleWith('#casino-off', '1', false), cv5 = casinoVisibleWith('', null, true);
       ok('statistiques des parties : comptage par jeu, salles vides et robots exclus', (function(){ var r = gameStatsFrom([{ status:'game_over', players:{a:{},b:{}} }, { kind:'poker', status:'poker_end', players:{a:{},b:{isBot:true}} }, { kind:'poker', status:'poker', players:{a:{},b:{}} }, { kind:'blackjack', status:'lobby', players:{a:{}} }]); return r.rikiki.all===1 && r.rikiki.done===1 && r.rikiki.multi===1 && r.poker.all===2 && r.poker.done===1 && r.poker.multi===1 && r.blackjack.all===0 && pctOf(1,4)==='25 %'; })());
       ok('Mini casino caché : visible seulement avec le lien secret (#casino), mémorisé, retiré par #casino-off, ou si CASINO_PUBLIC', cv1.show && cv1.store==='1' && cv2.show && !cv3.show && !cv4.show && cv4.store==='0' && cv5.show);
-      ok('Mini casino caché : sans lui, la visite des nouveautés ne parle pas du casino (diapos et notes)', (function(){ var n = NEWS_SLIDES.filter(function(sl){ return !sl.casino; }).length, m = NEWS.items.filter(function(t){ return t.indexOf('<!--casino-->') < 0; }).length; return n === 2 && m >= 1 && NEWS_SLIDES.length === 8; })());
+      ok('Mini casino caché : sans lui, la visite des nouveautés ne parle pas du casino (diapos et notes)', (function(){ var n = NEWS_SLIDES.filter(function(sl){ return !sl.casino; }).length, m = NEWS.items.filter(function(t){ return t.indexOf('<!--casino-->') < 0; }).length; return n === 3 && m >= 1 && NEWS_SLIDES.length === 9; })());
       await pollOpen(); var root0 = document.getElementById('news-root');
       newsStep = 0; renderPoll(); ok('visite des nouveautés : une seule diapo, la nouvelle (jetons par partie de Rikiki)', /Rikiki/i.test(root0.querySelector('.tt-title').innerText) && newsSlides().length===1 && root0.querySelectorAll('.tt-box').length===1);
       pollClose(); notesOpen = true; renderPoll(); ok('notes de version : tout le détail (nouveautés et corrections)', root0.querySelectorAll('.news-list li').length===NEWS.items.length+NEWS.fixes.length, root0.querySelectorAll('.news-list li').length);

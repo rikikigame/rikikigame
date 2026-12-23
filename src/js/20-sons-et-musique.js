@@ -222,7 +222,7 @@ function sfxOnGame(g){
   var t = audioCtx.currentTime + 0.03;
   ev.forEach(function(e){
     if(e.type==='deal'){ sfxDeal(t, e.n); }
-    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else { sfxKatana(t); } if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
+    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else { sfxKatana(t); if(noelMusicOn()) sfxSleighBells(t + 0.35); } if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
     else if(e.type==='impact'){ sfxImpact(t); if(deckTheme==='hallo'){ sfxRoar(t+0.05); t += 1.3; } else t += 0.3; }
   });
 }
@@ -304,7 +304,7 @@ function horrorWind(t, dur, vol){ // souffle de vent qui monte et retombe
 var pianoMotif = null, pianoNextAmb = 0;
 var PIANO_BASS = [33, 33, 29, 28, 33, 31, 28, 33];
 var PIANO_MOTIFS = [[81, 80, 76, 72], [76, 75, 72, 71, 69], [88, 87, 84, 83], [69, 72, 71, 68], [84, 81, 80, 76, 75]];
-function musicBpm(){ return deckTheme==='hallo' ? ((screen==='game' && gameDoc) ? 54 : 46) : ((deckTheme==='casino' && casinoMusicIsGame() && CASINO_GAME_MUSIC === 'parrain') ? PARRAIN_BPM : CLUB_BPM); }
+function musicBpm(){ if(noelMusicOn()) return noelBpm(); return deckTheme==='hallo' ? ((screen==='game' && gameDoc) ? 54 : 46) : ((deckTheme==='casino' && casinoMusicIsGame() && CASINO_GAME_MUSIC === 'parrain') ? PARRAIN_BPM : CLUB_BPM); }
 function musicBeatPiano(t){
   var beat = 60/54, b = musicStep % 4, bar = Math.floor(musicStep/4);
   if(b===0){
@@ -338,6 +338,7 @@ function musicBeatHorror(t){
   musicStep++;
 }
 function musicBeat(t){
+  if(noelMusicOn()) return musicBeatNoel(t); // 1.20.0 : airs de Noël (20b-musique-noel.js)
   return musicBeatCasino(t); // 1.11.0 : jazz de club à la trompette pour tous les paquets sauf Halloween (la musique douce du café ne plaisait pas) ; voir 20a-sons-casino.js
   if(deckTheme==='hallo') return (screen==='game' && gameDoc) ? musicBeatPiano(t) : musicBeatHorror(t); // piano creepy en partie, orgue à l'accueil
   var beat = 60/MUSIC_BPM, b = musicStep % 4, bar = Math.floor(musicStep/4) % 4;
@@ -357,7 +358,7 @@ function musicTick(){
   while(musicNext < audioCtx.currentTime + 0.5){ musicBeat(musicNext); musicNext += 60/musicBpm(); }
 }
 function musicSync(){ // la musique tourne seulement pendant une partie en ligne, si elle est activée
-  var want = musicOn && audioReady() && ((screen==='game' && !!gameDoc) || ((deckTheme==='hallo' || deckTheme==='casino') && screen==='entry')); // thèmes Halloween et Casino noir : aussi à l'accueil
+  var want = musicOn && audioReady() && ((screen==='game' && !!gameDoc) || ((deckTheme==='hallo' || deckTheme==='casino' || deckTheme==='noel') && screen==='entry')); // thèmes Halloween et Casino noir : aussi à l'accueil
   if(want && !musicTimer){
     musicNext = audioCtx.currentTime + 0.1; musicStep = 0; musicProg = Math.floor(Math.random()*MUSIC_PROGS.length); pianoNextAmb = audioCtx.currentTime + 12;
     musicBus.gain.cancelScheduledValues(audioCtx.currentTime);

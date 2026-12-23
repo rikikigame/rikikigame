@@ -160,9 +160,9 @@ function cafeBack(){
 // 1.8.0 : Halloween n'est le paquet PAR DÉFAUT que jusqu'au 31 octobre 2026 (heure de Bruxelles, soit avant le 1er novembre 00 h 00 UTC+1) ; ensuite c'est Café Jacquet.
 // Un choix déjà fait sur l'appareil (« hallo », « cafe » ou « classic ») est toujours gardé : Halloween reste disponible dans « Tes cartes ».
 var HALLO_DEFAULT_UNTIL = Date.UTC(2026, 9, 31, 23, 0, 0); // 1er nov. 2026, 00 h 00 à Bruxelles (UTC+1)
-var deckTheme = casinoVisible() ? 'casino' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.11.1 : Casino par défaut dès que le casino est visible (lien secret, puis pour tout le monde)
-try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
-var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil, lui, reste toujours en Casino (voir renderInner)
+var deckTheme = SEASON ? 'noel' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.20.0 : paquet de saison par défaut, sinon Café Jacquet (le paquet Casino est réservé aux mini-jeux, sauf choix du joueur)
+try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
+var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil suit la saison et les mini-jeux gardent le Casino (voir renderInner)
 var CAFE_IMG = {};
 // symbole d'une couleur : texte (♠ ♥ ♦ ♣) ou, en thème Halloween, petit dessin (cœur brisé, tombe, fourche, chauve-souris)
 function suitGlyph(suit){ return deckTheme==='hallo' ? halloSymInline(suit) : (deckTheme==='casino' ? casinoSymInline(suit) : SUIT_SYMBOL[suit]); } // 1.11.0 : jetons de casino
@@ -172,6 +172,7 @@ function cafeArt(card){
   var k = deckTheme + card.suit + card.rank;
   if(deckTheme === 'hallo'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = halloArt(card); return CAFE_IMG[k]; }
   if(deckTheme === 'casino'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = casinoArt(card); return CAFE_IMG[k]; }
+  if(deckTheme === 'noel'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = noelArt(card); return CAFE_IMG[k]; }
   if(!(k in CAFE_IMG)) CAFE_IMG[k] = card.rank==='K' ? cafeUri(cafeAlbert(card.suit)) : card.rank==='J' ? cafeUri(cafeFredo(card.suit)) : card.rank==='Q' ? cafeUri(cafeDame(card.suit)) : (card.suit+card.rank)==='SA' ? cafeUri(cafeAceSpade()) : null; // v71 : « k » porte le nom du thème (cafeSA) — l'ancien test k==='SA' ne réussissait plus depuis le thème Halloween
   return CAFE_IMG[k];
 }
@@ -180,8 +181,12 @@ function neonSpan(t){ var n = String(t||'').length; return '<span'+(n>14 ? ' sty
 function applyDeckTheme(){
   var r = document.documentElement; r.setAttribute('data-deck', deckTheme);
   if(typeof ambientFx==='function') ambientFx(deckTheme); // 1.11.0 : symboles / jetons qui flottent (autres paquets que Halloween)
+  if(typeof noelFx==='function' && typeof NOEL_FLAKES!=='undefined'){ // 1.20.0 : neige, sapins, traîneau
+    if(deckTheme==='noel' && !applyDeckTheme.doneN){ applyDeckTheme.doneN = true; noelVars(r); }
+    noelFx(deckTheme==='noel');
+  }
   if(typeof halloFx==='function') halloFx(deckTheme==='hallo'); // v64 : chauves-souris et citrouilles du fond animé
-  var tcm = document.querySelector('meta[name="theme-color"]'); if(tcm) tcm.setAttribute('content', deckTheme==='hallo' ? '#12030A' : (deckTheme==='casino' ? '#06120C' : '#0E1320')); // couleur de la barre du téléphone
+  var tcm = document.querySelector('meta[name="theme-color"]'); if(tcm) tcm.setAttribute('content', deckTheme==='hallo' ? '#12030A' : (deckTheme==='casino' ? '#06120C' : (deckTheme==='noel' ? (SEASON==='hiver' ? '#0C1E3A' : '#5E0C18') : '#0E1320'))); // couleur de la barre du téléphone
   if(deckTheme==='cafe' && !applyDeckTheme.done){ applyDeckTheme.done = true; r.style.setProperty('--cafe-back', 'url("' + cafeUri(cafeBack()) + '")'); }
   if(deckTheme==='casino' && !applyDeckTheme.doneC && typeof CASINO_GOLD!=='undefined'){ applyDeckTheme.doneC = true; r.style.setProperty('--casino-back', 'url("' + cafeUri(casinoBack()) + '")'); } // 1.11.0
   if(deckTheme==='hallo' && !applyDeckTheme.doneH && typeof halloBack==='function'){ // v64 : dos des cartes + toiles d'araignée du fond de jeu
@@ -193,11 +198,12 @@ function applyDeckTheme(){
   }
 }
 applyDeckTheme();
-function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
+function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
   var peek = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}].map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + '<div class="card back peek"></div>';
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
     + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(deckTheme==='casino')+'"'+(deckTheme==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
+    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(deckTheme==='noel')+'"'+(deckTheme==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
     + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(deckTheme==='cafe')+'"'+(deckTheme==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
     + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(deckTheme==='hallo')+'"'+(deckTheme==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
     + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(deckTheme==='classic')+'"'+(deckTheme==='classic'?' class="on"':'')+'>Classique</button></span>'
@@ -216,9 +222,9 @@ function cardHtml(card, opts){
   if(deckTheme==='casino' && !art){ sym = SUIT_SYMBOL[card.suit]; corner = '<span>'+r+'</span><span class="s">'+sym+'</span>'; } // 1.11.0 : cartes numérotées = signes classiques, jetons seulement sur les figures et l'as
   var middle;
   if(cafe && face){
-    var hl = deckTheme==='hallo', cs = deckTheme==='casino', wk = hl ? 'hwall' : (cs ? 'cwall' : 'wall');
-    CAFE_IMG[wk] = CAFE_IMG[wk] || cafeUri(hl ? halloWall() : (cs ? casinoWall() : cafeWall()));
-    middle = '<div class="art" style="background-image:url(\''+CAFE_IMG[wk]+'\')"></div><div class="cafe-neon" data-noi18n>'+neonSpan((hl ? HALLO_NEON : (cs ? CASINO_NEON : CAFE_NEON))[card.rank])+'</div>'
+    var hl = deckTheme==='hallo', cs = deckTheme==='casino', nl = deckTheme==='noel', wk = hl ? 'hwall' : (cs ? 'cwall' : (nl ? 'nwall' : 'wall'));
+    CAFE_IMG[wk] = CAFE_IMG[wk] || cafeUri(hl ? halloWall() : (cs ? casinoWall() : (nl ? noelWall() : cafeWall())));
+    middle = '<div class="art" style="background-image:url(\''+CAFE_IMG[wk]+'\')"></div><div class="cafe-neon" data-noi18n>'+neonSpan((hl ? HALLO_NEON : (cs ? CASINO_NEON : (nl ? NOEL_NEON : CAFE_NEON)))[card.rank])+'</div>'
       + '<div class="art" style="background-image:url(\''+art+'\')"></div>';
   }
   else if(art) middle = '<div class="art" style="background-image:url(\''+art+'\')"></div>';

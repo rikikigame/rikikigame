@@ -1646,3 +1646,75 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 @keyframes atoutGlow{ 0%,100%{ box-shadow:0 0 0 3px #FFD76A, 0 0 0 5px rgba(8,26,18,0.5), 0 0 10px 3px rgba(255,215,106,0.55), 0 6px 14px rgba(0,0,0,0.35); } 50%{ box-shadow:0 0 0 3px #FFE98F, 0 0 0 5px rgba(8,26,18,0.5), 0 0 20px 7px rgba(255,225,120,0.9), 0 6px 14px rgba(0,0,0,0.35); } }
 @keyframes atoutShine{ 0%{ background-position:0 0, 0 0, 160% 0; opacity:0.6; } 50%{ opacity:1; } 70%,100%{ background-position:0 0, 0 0, -60% 0; opacity:0.6; } }
 @media (prefers-reduced-motion: reduce){ html .card.trump:not(.back), html .trump .card.trump-size, html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ animation:none; } }
+
+/* ===================== 1.20.0 : section « Mini-jeux » en bas de l'accueil ===================== */
+.home-c .hc-mini-head{ margin:0 0 8px; font-family:inherit; font-size:15px; font-weight:800; }
+.hc-mini-row{ width:100%; display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px; border:1px solid rgba(227,193,88,0.28); background:rgba(0,0,0,0.28); color:#EEF0F6; font:inherit; text-align:left; cursor:pointer; }
+.hc-mini-row:hover{ border-color:rgba(243,215,122,0.7); }
+.hc-mini-ico{ font-size:20px; } .hc-mini-txt{ flex:1; min-width:0; } .hc-mini-txt strong{ display:block; font-size:14px; } .hc-mini-txt small{ display:block; font-size:12px; opacity:0.8; }
+
+/* ===================== 1.20.0 : thème Noël, puis Hiver (data-season="hiver") ===================== */
+:root[data-deck="noel"]{ --nl-bg:#5E0C18 radial-gradient(130% 80% at 50% -10%, #C32031 0%, #8A1322 45%, #4A0912 100%); --nl-panel:#0F3B25; --nl-deep:#08261A; --nl-line:#2C6B49; --nl-soft:#F3D3CF; --nl-hero:linear-gradient(150deg, #2BA45F 0%, #1C7F47 55%, #0F5730 100%); --nl-btn1:#EE4452; --nl-btn2:#C51E2E; --nl-btn3:#7E0F1B;
+  --sand:#4A0912; --sand-2:#5E0C18; --paper:#0F3B25; --line:#2C6B49; --brick:#FF8A80; --brass:#FFE3A0; }
+:root[data-deck="noel"][data-season="hiver"]{ --nl-bg:#0C1E3A radial-gradient(130% 80% at 50% -10%, #3F7FC0 0%, #1D4678 45%, #0A1A33 100%); --nl-panel:#153256; --nl-deep:#0B1E38; --nl-line:#38649A; --nl-soft:#C9DDF2; --nl-hero:linear-gradient(150deg, #4A97DB 0%, #2C6CAE 55%, #1B4A80 100%); --nl-btn1:#4E9BE0; --nl-btn2:#2B70B5; --nl-btn3:#173F6B;
+  --sand:#0A1A33; --sand-2:#0C1E3A; --paper:#153256; --line:#38649A; --brick:#8CC6FF; --brass:#E6F1FF; }
+:root[data-deck="noel"][data-look="dark"]{ background:var(--nl-bg) fixed; }
+:root.is-home[data-deck="noel"]{ background:var(--nl-bg) fixed !important; }
+:root[data-deck="noel"][data-look="dark"] body, :root.is-home[data-deck="noel"] body{ background:transparent !important; }
+:root[data-deck="noel"][data-look="dark"] .card-panel, :root[data-deck="noel"][data-look="dark"] .modal, :root[data-deck="noel"][data-look="dark"] .roll-row, :root[data-deck="noel"][data-look="dark"] .bid-btn,
+:root[data-deck="noel"][data-look="dark"] .btn.secondary, :root[data-deck="noel"][data-look="dark"] .code-pill{ background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%), var(--nl-panel); border-color:var(--nl-line); }
+:root[data-deck="noel"][data-look="dark"] .felt{ background:var(--nl-panel); border-color:var(--nl-line); box-shadow:inset 0 0 0 1px rgba(255,227,160,0.16); }
+:root[data-deck="noel"][data-look="dark"] input[type=text], :root[data-deck="noel"][data-look="dark"] input[type=number], :root[data-deck="noel"][data-look="dark"] input[type=password],
+:root[data-deck="noel"][data-look="dark"] select, :root[data-deck="noel"][data-look="dark"] textarea{ background:var(--nl-deep); border-color:var(--nl-line); }
+:root[data-deck="noel"][data-look="dark"] .btn.secondary.active, :root[data-deck="noel"][data-look="dark"] .bid-btn.picked, :root[data-deck="noel"][data-look="dark"] .roll-row.active{ background:#FFD98A; border-color:#FFD98A; color:#2A1405; }
+:root[data-deck="noel"][data-look="dark"] .roll-row.active .mt, :root[data-deck="noel"][data-look="dark"] .roll-row.active .tag{ color:rgba(42,20,5,0.78); }
+:root[data-deck="noel"] .btn:not(.ghost):not(.secondary):not(.rl-chipbtn){ background:linear-gradient(180deg, var(--nl-btn1), var(--nl-btn2)); color:#FFFFFF; text-shadow:0 1px 0 rgba(0,0,0,0.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 0 var(--nl-btn3), 0 10px 18px rgba(0,0,0,0.35); }
+:root[data-deck="noel"] .intro{ background:var(--nl-bg); }
+/* cartes */
+:root[data-deck="noel"] .card.back{ background:var(--noel-back) center/cover no-repeat, #B51A28; border:3px solid #FFFFFF; overflow:hidden; }
+:root[data-deck="noel"] .card.back::before{ display:none; }
+:root[data-deck="noel"] .card.back::after{ content:"Rikiki"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; transform:rotate(-10deg); font-family:'Sacramento', cursive; font-size:calc(var(--w) * 0.34); color:#FFF3D0; text-shadow:0 1px 3px rgba(0,0,0,0.5); }
+:root[data-deck="noel"] .card.mini.back::after{ display:none; }
+:root[data-deck="noel"] .card.cafe-ace .corner{ color:#F3D77A !important; }
+/* accueil */
+:root[data-deck="noel"] .home-c{ padding-top:40px; padding-bottom:210px; }
+:root[data-deck="noel"] .hc-title{ background:linear-gradient(180deg, #FFFFFF 0%, #FFF6DC 50%, #FFD98A 100%); -webkit-background-clip:text; background-clip:text; }
+:root[data-deck="noel"] .hc-suits span{ color:#FFFFFF; } :root[data-deck="noel"] .hc-suits .r{ color:#FFB3A8; }
+:root[data-deck="noel"] .hf-empty, :root[data-deck="noel"] .hc-tag, :root[data-deck="noel"] .hc-hi, :root[data-deck="noel"] .hc-state, :root[data-deck="noel"] .hc-tile-sub{ color:var(--nl-soft); }
+:root[data-deck="noel"] .hc-foot{ color:#FFFFFF; background:var(--nl-deep); border:1px solid var(--nl-line); border-radius:14px; padding:10px 14px; }
+:root[data-deck="noel"] .hc-legal{ background:var(--nl-deep); border-radius:14px; padding:8px 12px; }
+:root[data-deck="noel"] .hc-lang button{ border-color:var(--nl-line); } :root[data-deck="noel"] .hc-lang button.on{ background:var(--nl-line); }
+:root[data-deck="noel"] .hc-tile, :root[data-deck="noel"] .hc-hero{ position:relative; overflow:hidden; }
+:root[data-deck="noel"] .hc-tile, :root[data-deck="noel"] .hc-join, :root[data-deck="noel"] .tt-hello, :root[data-deck="noel"] .hc-avatar, :root[data-deck="noel"] .hc-snd, :root[data-deck="noel"] .hc-mini-row, :root[data-deck="noel"] .home-c input.hc-name-input, :root[data-deck="noel"] .poll-banner{ background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 45%), var(--nl-panel); border-color:var(--nl-line); }
+:root[data-deck="noel"] .home-c .hc-join input[type=text]{ background:var(--nl-deep); }
+:root[data-deck="noel"] .hc-join button{ background:#FFD98A; color:#2A1405; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile{ padding-top:22px; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile::before, :root[data-deck="noel"] .hc-hero::before{ content:""; position:absolute; left:0; right:0; top:0; height:14px; background:var(--noel-cap) 0 0/160px 14px repeat-x; pointer-events:none; z-index:1; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile:nth-child(even)::before{ background-position-x:-70px; }
+:root[data-deck="noel"] .hc-hero{ background:var(--nl-hero); color:#FFFFFF; }
+:root[data-deck="noel"] .hc-card{ color:#0E1320; } :root[data-deck="noel"] .hc-card.red{ color:#C23A22; }
+/* décor : paysage derrière, neige et traîneau devant l'accueil (derrière la table pendant une partie) */
+#noel-bg, #noel-fx{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+:root.is-home #noel-fx{ z-index:3; }
+.nl-scene{ position:absolute; left:50%; bottom:0; width:max(100vw, 860px); height:clamp(170px, 26vh, 300px); transform:translateX(-50%); overflow:visible; }
+:root:not(.is-home) .nl-scene{ opacity:0.55; } :root:not(.is-home) .nl-sleigh, :root:not(.is-home) .nl-gift{ display:none; } /* rien qui passe derrière la table pendant une partie */
+.nl-lights{ position:absolute; left:0; right:0; top:0; height:40px; background:var(--noel-lights-a) 0 0/200px 40px repeat-x; animation:nlBlink 2.4s ease-in-out infinite; }
+.nl-lights.b{ background-image:var(--noel-lights-b); animation-delay:-1.2s; }
+.nl-b0{ animation:nlBlink 2.4s ease-in-out infinite; } .nl-b1{ animation:nlBlink 2.4s ease-in-out -1.2s infinite; }
+@keyframes nlBlink{ 0%, 100%{ opacity:1; } 50%{ opacity:0.45; } }
+.nl-snow{ position:absolute; top:-20px; width:var(--s); height:var(--s); border-radius:50%; background:#FFFFFF; opacity:0.6; will-change:transform; animation:nlFall linear infinite; }
+.nl-snow.star{ width:calc(var(--s) + 12px); height:calc(var(--s) + 12px); border-radius:0; background:var(--noel-flake) center/contain no-repeat; }
+@keyframes nlFall{ 0%{ transform:translate3d(0,0,0) rotate(0); } 50%{ transform:translate3d(var(--dx),55vh,0) rotate(120deg); } 100%{ transform:translate3d(0,calc(100vh + 40px),0) rotate(240deg); } }
+/* le traîneau traverse en 13 s, toutes les 26 s ; chaque cadeau tombe quand il passe au-dessus */
+.nl-sleigh{ position:absolute; left:0; top:9vh; width:min(56vw, 340px); will-change:transform; animation:nlFly 26s linear infinite; }
+.nl-sleigh b{ display:block; animation:nlBob 2.2s ease-in-out infinite; } .nl-sleigh svg{ display:block; width:100%; overflow:visible; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+.nl-leg{ transform-box:fill-box; transform-origin:50% 0; animation:nlLeg 0.5s ease-in-out infinite alternate; } .nl-leg.b{ animation-direction:alternate-reverse; }
+@keyframes nlFly{ 0%{ transform:translate3d(-60vw,5vh,0); } 25%{ transform:translate3d(20vw,-2vh,0); } 50%, 100%{ transform:translate3d(105vw,-6vh,0); } }
+@keyframes nlBob{ 0%, 100%{ transform:translateY(0) rotate(-2deg); } 50%{ transform:translateY(-8px) rotate(1deg); } }
+@keyframes nlLeg{ from{ transform:rotate(-14deg); } to{ transform:rotate(14deg); } }
+.nl-gift{ position:absolute; top:14vh; width:34px; opacity:0; animation:26s linear infinite; }
+.nl-gift.g0{ left:14vw; animation-name:nlGift0; } .nl-gift.g1{ left:46vw; animation-name:nlGift1; } .nl-gift.g2{ left:78vw; animation-name:nlGift2; }
+@keyframes nlGift0{ 0%, 23%{ opacity:0; transform:translateY(0); } 24%{ opacity:1; } 52%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 53%, 100%{ opacity:0; transform:translateY(92vh); } }
+@keyframes nlGift1{ 0%, 33%{ opacity:0; transform:translateY(0); } 34%{ opacity:1; } 62%{ opacity:1; transform:translateY(92vh) rotate(-200deg); } 63%, 100%{ opacity:0; transform:translateY(92vh); } }
+@keyframes nlGift2{ 0%, 42%{ opacity:0; transform:translateY(0); } 43%{ opacity:1; } 71%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 72%, 100%{ opacity:0; transform:translateY(92vh); } }
+@media (prefers-reduced-motion:reduce){ #noel-fx{ display:none; } .nl-lights, .nl-b0, .nl-b1{ animation:none; } }

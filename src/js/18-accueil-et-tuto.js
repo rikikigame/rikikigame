@@ -108,16 +108,18 @@ function renderEntry(){
     + '<button data-action="do-join">Rejoindre</button></div>';
   if(errorMsg) html += '<div class="error-text hc-error">'+esc(errorMsg)+'</div>';
   // --- modes ---
-  var tile = function(action, icon, title, sub){ return '<button class="hc-tile" data-action="'+action+'">'+homeIcon(icon, 22, deckTheme==='hallo' ? '#FF9A3C' : '#7CC4FF')+'<span class="hc-tile-txt"><span class="hc-tile-title">'+title+'</span><span class="hc-tile-sub">'+sub+'</span></span></button>'; };
+  var tile = function(action, icon, title, sub){ return '<button class="hc-tile" data-action="'+action+'">'+homeIcon(icon, 22, deckTheme==='hallo' ? '#FF9A3C' : (deckTheme==='noel' ? '#FFD98A' : '#7CC4FF'))+'<span class="hc-tile-txt"><span class="hc-tile-title">'+title+'</span><span class="hc-tile-sub">'+sub+'</span></span></button>'; };
   html += '<div class="hc-tiles">'
     + tile('do-create', 'plus', 'Créer une partie', 'Un code à partager')
     + tile('sheet-open', 'sheet', 'Vraies cartes', 'Le téléphone compte')
     + tile('league-openscreen', 'trophy', 'Ligue', 'Classement de la saison')
     + tile('tuto-open', 'book', 'Règles', 'Tuto animé · 1 min')
-    + '</div>'
-    + (casinoVisible() ? '<button class="hc-tile" data-action="minigames-open" style="width:100%; margin-top:10px;"><span style="font-size:22px;">🎰</span><span class="hc-tile-txt"><span class="hc-tile-title">Mini casino <span class="quick-chip">Nouveau</span></span><span class="hc-tile-sub">Poker · Blackjack · Roulette</span></span></button>' : '');
+    + '</div>';
   // --- amis ---
   html += renderHomeFriends();
+  // --- mini-jeux (1.20.0 : petite section en bas, le Rikiki reste au centre) ---
+  if(casinoVisible()) html += '<section class="hc-mini"><h2 class="hc-mini-head">Mini-jeux</h2><button class="hc-mini-row" data-action="minigames-open"><span class="hc-mini-ico" aria-hidden="true">🎰</span>'
+    + '<span class="hc-mini-txt"><strong>Casino de Fredo</strong><small>Poker · Blackjack · Roulette</small></span>'+homeIcon('arrow', 18)+'</button></section>';
   // --- pied de page ---
   // v64 : réglages du son, aussi à l'accueil
   // v67 : un seul bouton « Paramètres » (son, musique, aide, grand texte)

@@ -8,6 +8,12 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.20.0 — 23 décembre 2026
+- Version d'hiver, automatique chaque année : décor et cartes de Noël du 1er décembre au 6 janvier (neige, guirlande, sapins, cadeaux, traîneau qui traverse l'accueil), puis décor d'hiver bleu jusqu'à fin février. Le paquet « Noël » est le paquet par défaut pendant la saison ; un paquet déjà choisi par le joueur est gardé en partie.
+- Accueil : le Mini casino n'est plus une grande tuile, il passe dans une petite section « Mini-jeux » en bas. Les tables de casino gardent leur ambiance. Hors saison, l'accueil reprend le paquet du joueur (Café Jacquet par défaut) au lieu du décor casino.
+- Musique de Noël (boîte à musique et grelots, airs du domaine public) à l'accueil et en partie avec le paquet Noël, jusqu'au 6 janvier ; clochettes douces « ti-ti-ti » quand le traîneau traverse l'accueil et quand on coupe (réglage « Bruitages »). Se coupe avec le réglage « Musique ».
+- Tests : les mesures des jetons de départ ne dépendent plus du mois où on les lance.
+
 ## 1.19.0 — 11 novembre 2026
 - Référencement : deux nouvelles pages publiques en français, « Jouer au Rikiki en ligne » (gratuit, sans inscription, avec amis ou robots) et « Conseils et stratégie au Rikiki ». Ajoutées au plan du site, au menu des pages, à `llms.txt` et au texte de repli de l'accueil.
 
