@@ -8,6 +8,12 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.22.1 — 23 décembre 2026
+- Correction : le décor du casino apparaissait encore au lancement, le temps de la connexion, quand ce paquet était choisi.
+- Tout le monde repasse au paquet de Noël au début des fêtes ; on peut en changer dans « Tes cartes ». Sans nouveau choix, celui d'avant revient le 7 janvier.
+- « Tes cartes » : Noël en premier, puis le casino ; Halloween n'est proposé qu'en octobre.
+- Le traîneau du père Noël passe avec un bruit de grelots au trot, à la place des clochettes « ti-ti-ti ».
+
 ## 1.22.0 — 23 décembre 2026
 - Dans « Tes cartes », on touche une carte de l'aperçu pour la voir en grand.
 - Une petite crèche en bas de l'accueil en décembre : Marie, Joseph, l'âne, le bœuf et un mouton. Le petit Jésus arrive le 25 décembre ; les rois mages sont au loin, se rapprochent chaque jour après Noël et arrivent le 6 janvier.

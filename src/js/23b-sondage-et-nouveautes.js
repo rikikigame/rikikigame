@@ -7,7 +7,7 @@ var NEWS = {
   // version = le vrai numéro du jeu (affiché dans les notes) ; tour = repère de la petite visite (gardé à '64' : les diapos ne rejouent pas pour ceux qui les ont vues)
   version: APP_VERSION, tour: '1.20.0', title: '❄️ Du nouveau sur Rikiki !',
   items: [
-    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux garder tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
+    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux reprendre tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
     '<!--casino--><strong>🎰 Une section « Mini-jeux »</strong> : le Casino de Fredo est maintenant en bas de l\'accueil, le Rikiki reste au centre.',
     '<!--casino--><strong>🃏 Des jetons à chaque partie de Rikiki</strong> : chaque partie de ligue en ligne que tu finis te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Plus de panique si tu as tout perdu : joue une partie de Rikiki et tu repars.',
     '<!--casino--><strong>⚖️ Poker : tout le monde part avec la même somme</strong> : à la table, chacun s\'assoit avec autant de jetons que le joueur qui en a le moins (les robots aussi). Le reste de tes jetons t\'attend de côté. Et chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus.',
