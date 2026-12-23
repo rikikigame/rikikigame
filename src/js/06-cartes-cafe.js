@@ -213,6 +213,12 @@ document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action="deck-set"]') : null; if(!el) return;
   setDeckTheme(el.getAttribute('data-deck'));
 });
+// 1.21.0 : en mémoire de JM Depauw. L'as de cœur de tous les paquets sauf Halloween : un grand cœur entier, avec le mot écrit à la main dedans (SVG dans la page : la police du jeu marche)
+var ACE_HEART_LINES = [['En mémoire de', 28, 9.5], ['JM Depauw', 41, 16], ['le plus grand joueur…', 51, 9.5], ['et tricheur', 59.5, 9.5], ['de tous', 68, 9.5], ['les temps', 75.5, 8]]; // [texte, hauteur, taille]
+function aceHeartHtml(){
+  return '<div class="pip ace-heart" data-noi18n aria-hidden="true"><svg viewBox="0 0 100 100"><path d="'+CAFE_SUIT_PATH.H+'"/>'
+    + ACE_HEART_LINES.map(function(l){ return '<text x="50" y="'+l[1]+'" font-size="'+l[2]+'">'+l[0]+'</text>'; }).join('')+'</svg></div>';
+}
 function cardHtml(card, opts){
   opts = opts || {};
   var cls = 'card' + (RED_SUITS[card.suit] ? ' red' : '') + (opts.mini ? ' mini' : '') + (opts.size ? ' '+opts.size : '') + (opts.disabled ? ' disabled' : '') + (opts.trump ? ' trump' : '');
@@ -231,6 +237,7 @@ function cardHtml(card, opts){
   else if(deckTheme==='casino' && !small && card.rank==='A') middle = '<div class="pip ace-chip">'+casinoSymInline(card.suit)+'</div>'; // 1.11.1 : le jeton de la couleur au milieu de l'as
   else if(!small && !face && PIP_LAYOUT[card.rank]) middle = pipsHtml(card.rank, sym);
   else middle = '<div class="pip'+(face?' face':'')+'">'+(face ? '<span class="fl">'+r+'</span><span class="fs">'+sym+'</span>' : sym)+'</div>';
+  if(!small && !art && deckTheme !== 'hallo' && card.suit==='H' && card.rank==='A') middle = aceHeartHtml(); // 1.21.0 : en mémoire de JM Depauw
   if(cafe) cls += ' cafe-art' + (card.rank==='A' ? ' cafe-ace' : '');
   if(art) cls += ' has-art'; else if(!small && !face && PIP_LAYOUT[card.rank]) cls += ' has-pips';
   return '<div class="'+cls+'" data-suit="'+esc(card.suit)+'" data-rank="'+esc(card.rank)+'">'+(art ? middle : '')+'<div class="corner tl">'+corner+'</div>'

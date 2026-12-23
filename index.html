@@ -36,6 +36,7 @@
 @font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karla-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Sacramento';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sacramento-normal-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Sacramento';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sacramento-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/caveat-normal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   /* Rikiki — salon rétro : sable, bleu marine, rouge brique. Thème clair unique, choisi par le joueur. */
   :root{
     --sand:#EFE6D2;
@@ -1731,6 +1732,15 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 @keyframes nlGift1{ 0%, 33%{ opacity:0; transform:translateY(0); } 34%{ opacity:1; } 62%{ opacity:1; transform:translateY(92vh) rotate(-200deg); } 63%, 100%{ opacity:0; transform:translateY(92vh); } }
 @keyframes nlGift2{ 0%, 42%{ opacity:0; transform:translateY(0); } 43%{ opacity:1; } 71%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 72%, 100%{ opacity:0; transform:translateY(92vh); } }
 @media (prefers-reduced-motion:reduce){ #noel-fx{ display:none; } .nl-lights, .nl-b0, .nl-b1{ animation:none; } }
+
+/* ===================== 1.21.0 : as de cœur en mémoire de JM Depauw (mot écrit à la main, rouge un peu plus foncé que le cœur) ===================== */
+.card .pip.ace-heart svg{ width:calc(var(--w) * 0.64); height:calc(var(--w) * 0.64); overflow:visible; }
+.ace-heart path{ fill:currentColor; }
+.ace-heart text{ fill:#6B1710; font-family:'Caveat', cursive; font-weight:700; text-anchor:middle; }
+/* 1.21.0 : pas de barre vide sous la table quand il n'y a rien à dire (la place est gardée, rien ne bouge) */
+.tv-felt:empty{ visibility:hidden; }
+/* 1.21.0 : les consignes sous la carte à l'aveugle restent lisibles sur la neige du décor */
+:root[data-deck="noel"] .hand-row.blind ~ p.muted{ position:relative; width:fit-content; max-width:100%; margin-left:auto !important; margin-right:auto !important; padding:3px 12px; border-radius:10px; background:rgba(8,20,16,0.82); color:#F6EFE2 !important; }
 </style>
 <a class="skip-link" href="#app">Aller au jeu</a>
 <main id="app" tabindex="-1"><div class="center-wrap"><span class="boot-suits" role="status" aria-label="Chargement du jeu">♠ ♥ ♣ ♦</span></div></main>
@@ -1776,7 +1786,7 @@ var prefillCode = '';
 //   MINEUR   = nouvelle fonction qui ne casse rien
 //   CORRECTIF= correction de bug
 // Les anciens numéros entiers (v1 à v79) valent 0.N.0 : toute version 1.x.x est donc « plus récente ».
-var APP_VERSION = '1.20.0';
+var APP_VERSION = '1.21.0';
 // 1.11.0 : le Mini casino (Casino de Fredo) est d'abord CACHÉ : il n'apparaît qu'avec le lien secret rikikigame.com/#casino (mémorisé sur l'appareil ; #casino-off le recache).
 // Pour le montrer à tout le monde : passer CASINO_PUBLIC à true et republier. Un ami peut rejoindre une partie de casino avec le code sans le lien secret.
 var CASINO_PUBLIC = true; // 1.12.0 : le casino est ouvert à tout le monde (mettre false pour le recacher : lien secret #casino)
@@ -3066,6 +3076,12 @@ document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action="deck-set"]') : null; if(!el) return;
   setDeckTheme(el.getAttribute('data-deck'));
 });
+// 1.21.0 : en mémoire de JM Depauw. L'as de cœur de tous les paquets sauf Halloween : un grand cœur entier, avec le mot écrit à la main dedans (SVG dans la page : la police du jeu marche)
+var ACE_HEART_LINES = [['En mémoire de', 28, 9.5], ['JM Depauw', 41, 16], ['le plus grand joueur…', 51, 9.5], ['et tricheur', 59.5, 9.5], ['de tous', 68, 9.5], ['les temps', 75.5, 8]]; // [texte, hauteur, taille]
+function aceHeartHtml(){
+  return '<div class="pip ace-heart" data-noi18n aria-hidden="true"><svg viewBox="0 0 100 100"><path d="'+CAFE_SUIT_PATH.H+'"/>'
+    + ACE_HEART_LINES.map(function(l){ return '<text x="50" y="'+l[1]+'" font-size="'+l[2]+'">'+l[0]+'</text>'; }).join('')+'</svg></div>';
+}
 function cardHtml(card, opts){
   opts = opts || {};
   var cls = 'card' + (RED_SUITS[card.suit] ? ' red' : '') + (opts.mini ? ' mini' : '') + (opts.size ? ' '+opts.size : '') + (opts.disabled ? ' disabled' : '') + (opts.trump ? ' trump' : '');
@@ -3084,6 +3100,7 @@ function cardHtml(card, opts){
   else if(deckTheme==='casino' && !small && card.rank==='A') middle = '<div class="pip ace-chip">'+casinoSymInline(card.suit)+'</div>'; // 1.11.1 : le jeton de la couleur au milieu de l'as
   else if(!small && !face && PIP_LAYOUT[card.rank]) middle = pipsHtml(card.rank, sym);
   else middle = '<div class="pip'+(face?' face':'')+'">'+(face ? '<span class="fl">'+r+'</span><span class="fs">'+sym+'</span>' : sym)+'</div>';
+  if(!small && !art && deckTheme !== 'hallo' && card.suit==='H' && card.rank==='A') middle = aceHeartHtml(); // 1.21.0 : en mémoire de JM Depauw
   if(cafe) cls += ' cafe-art' + (card.rank==='A' ? ' cafe-ace' : '');
   if(art) cls += ' has-art'; else if(!small && !face && PIP_LAYOUT[card.rank]) cls += ' has-pips';
   return '<div class="'+cls+'" data-suit="'+esc(card.suit)+'" data-rank="'+esc(card.rank)+'">'+(art ? middle : '')+'<div class="corner tl">'+corner+'</div>'
