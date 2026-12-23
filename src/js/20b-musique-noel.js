@@ -36,7 +36,6 @@ function noelJingle(t, vol, bus){ // un coup de grelots
   var g = audioCtx.createGain(); sndEnv(g.gain, t, vol, 0.004, 0.13); sndChain([sndNoise(t, 0.16), sndFilter('bandpass', 8200, 3), g, bus]);
   [5200, 6350, 7480].forEach(function(f){ var o = audioCtx.createOscillator(), og = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = f; sndEnv(og.gain, t, vol * 0.16, 0.003, 0.18); sndChain([o, og, bus]); o.start(t); o.stop(t + 0.25); });
 }
-function sfxSleighBells(t){ for(var i = 0; i < 3; i++) sleighBell(t + i * SLEIGH_TI_S, 0.09, sfxBus); } // quand on coupe
 function musicBeatNoel(t){ // appelé à chaque temps : joue les notes qui commencent dans ce temps
   if(musicStep === 0){ noelSong = 0; noelBeat = 0; }
   if(noelBeat >= noelSongBeats(NOEL_SONGS[noelSong]) + NOEL_REST){ noelSong = (noelSong + 1) % NOEL_SONGS.length; noelBeat = 0; }
@@ -52,14 +51,4 @@ function musicBeatNoel(t){ // appelé à chaque temps : joue les notes qui comme
     if(!calm) noelJingle(t, b === 0 ? 0.05 : 0.03, musicBus);
   }
   noelBeat++; musicStep++;
-}
-/* ---- clochettes « ti-ti-ti » quand on coupe (le traîneau, lui, passe en silence) ---- */
-var SLEIGH_TI_S = 0.19;
-var SLEIGH_NOTE = 86; // ré aigu : dans la tonalité (sol) de tous les airs de Noël
-function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, un soupçon d'octave, attaque adoucie, aigus filtrés (pas de bruit ni de partiels métalliques)
-  var lp = sndFilter('lowpass', 2600, 0.5); lp.connect(bus);
-  [[1, 1, 0.34], [2, 0.12, 0.16]].forEach(function(p){
-    var o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = midiHz(SLEIGH_NOTE) * p[0];
-    sndEnv(g.gain, t, vol * p[1], 0.012, p[2]); sndChain([o, g, lp]); o.start(t); o.stop(t + p[2] + 0.05);
-  });
 }

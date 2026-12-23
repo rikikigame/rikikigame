@@ -222,7 +222,7 @@ function sfxOnGame(g){
   var t = audioCtx.currentTime + 0.03;
   ev.forEach(function(e){
     if(e.type==='deal'){ sfxDeal(t, e.n); }
-    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else { sfxKatana(t); if(noelMusicOn()) sfxSleighBells(t + 0.35); } if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
+    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else sfxKatana(t); if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
     else if(e.type==='impact'){ sfxImpact(t); if(deckTheme==='hallo'){ sfxRoar(t+0.05); t += 1.3; } else t += 0.3; }
   });
 }

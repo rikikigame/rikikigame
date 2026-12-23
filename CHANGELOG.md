@@ -8,6 +8,9 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.22.3 — 23 décembre 2026
+- Plus de clochettes de Noël quand on coupe : seul le bruit de coupe habituel reste.
+
 ## 1.22.2 — 23 décembre 2026
 - Le traîneau du père Noël passe en silence : le bruit de grelots est retiré.
 
