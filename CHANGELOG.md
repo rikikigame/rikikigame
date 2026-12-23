@@ -8,6 +8,11 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.22.0 — 23 décembre 2026
+- Dans « Tes cartes », on touche une carte de l'aperçu pour la voir en grand.
+- Une petite crèche en bas de l'accueil en décembre : Marie, Joseph, l'âne, le bœuf et un mouton. Le petit Jésus arrive le 25 décembre ; les rois mages sont au loin, se rapprochent chaque jour après Noël et arrivent le 6 janvier.
+- Les cadeaux sont au pied des sapins.
+
 ## 1.21.1 — 23 décembre 2026
 - Correction : le décor du casino apparaissait pendant le chargement quand on avait choisi ce paquet. L'écran d'attente est maintenant à Noël (ou à l'hiver) dès la première image.
 - Correction : dans les réglages de l'accueil, « Noël » restait coché même quand un autre paquet était choisi.

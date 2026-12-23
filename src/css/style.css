@@ -1729,3 +1729,14 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 /* 1.21.0 : les consignes sous la carte à l'aveugle restent lisibles sur la neige du décor */
 :root[data-deck="noel"] .hand-row.blind ~ p.muted{ position:relative; width:fit-content; max-width:100%; margin-left:auto !important; margin-right:auto !important; padding:3px 12px; border-radius:10px; background:rgba(8,20,16,0.82); color:#F6EFE2 !important; }
 .deck-choice .deck-peek{ flex-wrap:wrap; }
+
+/* ===================== 1.22.0 : voir une carte de l'aperçu en grand ===================== */
+.deck-choice .deck-peek .peek-btn{ flex:0 0 auto; display:block; width:auto; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:6px; background:none; box-shadow:none; cursor:zoom-in; }
+.deck-choice .deck-peek .peek-btn:focus-visible{ outline:2px solid #FFD98A; outline-offset:2px; }
+.peek-hint{ flex:1 1 100%; display:block; text-align:center; font-size:12px; opacity:0.8; }
+#peek-zoom{ position:fixed; inset:0; z-index:400; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:20px; background:rgba(8,6,8,0.86); cursor:zoom-out; }
+#peek-zoom .card{ --w:min(78vw, 50vh, 360px) !important; flex:0 0 auto; box-shadow:0 18px 60px rgba(0,0,0,0.6); animation:peekIn .18s ease-out; }
+@keyframes peekIn{ from{ transform:scale(.85); opacity:0; } }
+@media (prefers-reduced-motion:reduce){ #peek-zoom .card{ animation:none; } }
+/* 1.22.0 : la crèche seulement à l'accueil */
+:root:not(.is-home) .nl-creche, :root:not(.is-home) .nl-kings{ display:none; }
