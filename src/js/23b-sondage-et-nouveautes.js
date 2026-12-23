@@ -5,11 +5,13 @@
    - (Le sondage « nom du paquet » a été retiré en 1.11.0 : la maison s'appelle « Le Casino de Fredo ». Les anciennes règles Firebase pollVotes restent inchangées.) */
 var NEWS = {
   // version = le vrai numéro du jeu (affiché dans les notes) ; tour = repère de la petite visite (gardé à '64' : les diapos ne rejouent pas pour ceux qui les ont vues)
-  version: APP_VERSION, tour: '1.17.1', title: '🎰 Du nouveau sur Rikiki !',
+  version: APP_VERSION, tour: '1.20.0', title: '❄️ Du nouveau sur Rikiki !',
   items: [
+    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux garder tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
+    '<!--casino--><strong>🎰 Une section « Mini-jeux »</strong> : le Casino de Fredo est maintenant en bas de l\'accueil, le Rikiki reste au centre.',
     '<!--casino--><strong>🃏 Des jetons à chaque partie de Rikiki</strong> : chaque partie de ligue en ligne que tu finis te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Plus de panique si tu as tout perdu : joue une partie de Rikiki et tu repars.',
     '<!--casino--><strong>⚖️ Poker : tout le monde part avec la même somme</strong> : à la table, chacun s\'assoit avec autant de jetons que le joueur qui en a le moins (les robots aussi). Le reste de tes jetons t\'attend de côté. Et chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus.',
-    '<!--casino--><strong>🎰 Le Casino de Fredo</strong> : Fredo a toujours aimé les jeux d\'argent. Un soir, il s\'est dit qu\'un casino au café, ce serait quand même sympa. Il a ouvert une table, puis deux, puis trois. Tu le trouves sur l\'accueil, dans « Mini casino ».',
+    '<!--casino--><strong>🎰 Le Casino de Fredo</strong> : Fredo a toujours aimé les jeux d\'argent. Un soir, il s\'est dit qu\'un casino au café, ce serait quand même sympa. Il a ouvert une table, puis deux, puis trois. Tu le trouves sur l\'accueil, dans « Mini-jeux ».',
     '<!--casino--><strong>🎟️ Tes jetons sont sauvegardés</strong> : ce que tu gagnes ou perds au casino est enregistré, et tu repars avec au prochain lancement (avec ton profil, sur tous tes appareils ; sans profil, sur ce téléphone). La toute première fois, tu pars avec tes points de ligue du mois dernier (750 si tu débutes). Chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus à ta première table. Le vrai moyen d\'en gagner, c\'est le Rikiki : chaque partie de ligue en ligne finie rapporte 100 jetons, 150 si tu finis 3e, 250 2e et 500 1er. On joue tant qu\'il reste des jetons, et l\'organisateur peut arrêter la partie quand il veut.',
     '<!--casino--><strong>🃏 Poker</strong> : Texas Hold\'em de 2 à 8 joueurs, avec des blindes qui montent au fil des mains, le tapis et les pots annexes. Tes cartes restent secrètes, et celui qui a le plus de jetons à la fin gagne.',
     '<!--casino--><strong>🂡 Blackjack</strong> : seul contre le croupier ou à plusieurs. Mise de 10 à 500, blackjack payé 3 pour 2, et tu peux doubler. De 5 à 20 manches.',
@@ -55,13 +57,18 @@ function newsCards(){ // trois cartes du nouveau jeu (Roi, Dame, Valet), sans pr
   var wall = cafeUri(casinoWall()), cs = [{ rank:'K', suit:'S' }, { rank:'Q', suit:'H' }, { rank:'J', suit:'D' }];
   return '<div class="news-casino">'+cs.map(function(c, i){ return '<figure class="tt-a"'+ttD(i*220)+'><span class="news-ccard"><i style="background-image:url(\''+wall+'\')"></i><i style="background-image:url(\''+casinoArt(c)+'\')"></i></span></figure>'; }).join('')+'</div>';
 }
+function newsWinterCards(){ // Roi, Dame, Valet du paquet d'hiver
+  var wall = cafeUri(noelWall());
+  return '<div class="news-casino">'+[{ rank:'K', suit:'H' }, { rank:'Q', suit:'S' }, { rank:'J', suit:'C' }].map(function(c, i){ return '<figure class="tt-a"'+ttD(i*220)+'><span class="news-ccard"><i style="background-image:url(\''+wall+'\')"></i><i style="background-image:url(\''+noelArt(c)+'\')"></i></span></figure>'; }).join('')+'</div>';
+}
 function newsChips(){ return '<div class="news-chips tt-a" aria-hidden="true">'+['H','C','D','S'].map(function(su){ return '<span>'+casinoSymInline(su)+'</span>'; }).join('')+'</div>'; }
 var NEWS_SLIDES = [
-  { casino:true, fresh:true, t:'Des jetons à chaque partie de Rikiki 🃏', d:'Tu as tout perdu au casino ? Joue une partie de Rikiki : chaque partie de ligue en ligne finie te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Au poker, tout le monde s\'assoit aussi avec la même somme.',
+  { fresh:true, t:(SEASON==='noel' ? 'Rikiki fête Noël 🎄' : 'Rikiki en habits d\'hiver ❄️'), d:'Il neige sur l\'accueil et sur les cartes : Albert, Monique et Fredo ont sorti les bonnets'+(SEASON==='noel' ? ', et la musique est de saison' : '')+'. Tu préfères tes anciennes cartes ? Tu les retrouves dans ⚙️ Paramètres, rubrique « Tes cartes ». Le casino, lui, est maintenant en bas de l\'accueil, dans « Mini-jeux ».', s:newsWinterCards },
+  { casino:true, t:'Des jetons à chaque partie de Rikiki 🃏', d:'Tu as tout perdu au casino ? Joue une partie de Rikiki : chaque partie de ligue en ligne finie te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Au poker, tout le monde s\'assoit aussi avec la même somme.',
     s:function(){ return '<div class="tt-results">'+[['Partie finie', '+100'], ['3e / 2e', '+150 / +250'], ['1er', '+500']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="tt-ok">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
   { casino:true, t:'Le Casino de Fredo 🎰', d:'Fredo a toujours adoré les jeux d\'argent. Un soir, au café, il s\'est dit : « Et si j\'ouvrais un casino ? » Eh bien voilà, c\'est fait !',
     s:function(){ return '<div class="news-sign tt-a" data-noi18n>Casino de Fredo</div><div class="news-chips tt-a"'+ttD(500)+' aria-hidden="true">'+['H','C','D','S'].map(function(su){ return '<span>'+casinoSymInline(su)+'</span>'; }).join('')+'</div>'; } },
-  { casino:true, t:'Trois jeux à la table', d:'Seul, entre amis ou avec des robots. On joue tant qu\'il reste des jetons. Tu choisis ton jeu dans « Mini casino », sur l\'accueil.',
+  { casino:true, t:'Trois jeux à la table', d:'Seul, entre amis ou avec des robots. On joue tant qu\'il reste des jetons. Tu choisis ton jeu dans « Mini-jeux », en bas de l\'accueil.',
     s:function(){ return '<div class="tt-results">'+[['♠ Poker', 'Texas Hold\'em'], ['🃏 Blackjack', 'contre le croupier'], ['🎡 Roulette', 'rouge, noir, numéros…']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="muted">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
   { casino:true, t:'Tes jetons sont sauvegardés 🎟️', d:'Ce que tu gagnes ou perds au casino est enregistré : tu repars avec au prochain lancement (avec ton profil, sur tous tes appareils). La première fois, tu pars avec tes points de ligue du mois dernier (750 si tu débutes). Bonus quotidien : 250 jetons chaque jour où tu te connectes avec ton profil. Chaque partie de ligue au Rikiki rapporte 100 jetons, 150 3e, 250 2e, 500 1er.',
     s:function(){ return '<div class="tt-results">'+[['Ta première fois', '750'], ['Tu gagnes 200', '950'], ['Tu repars avec', '950']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="tt-ok">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
@@ -109,7 +116,7 @@ function pollClose(){
 // bannière de l'accueil : ouvre le vote (tout le monde) ; une fois terminé, seul l'organisateur garde un accès aux résultats
 function renderPollBanner(){ // bannière « Il y a du nouveau ! » de l'accueil : ouvre la visite des nouveautés
   if(!(usingFirebase || usingMock)) return '';
-  return '<button class="poll-banner" data-action="poll-open"><span class="poll-ico">🎰</span><span><strong>Il y a du nouveau !</strong><small>'+(casinoVisible() ? 'Le Casino de Fredo, ligue mensuelle, mode frauduleux…' : 'Ligue mensuelle, mode frauduleux…')+'</small></span></button>';
+  return '<button class="poll-banner" data-action="poll-open"><span class="poll-ico">❄️</span><span><strong>Il y a du nouveau !</strong><small>'+'Décor d\'hiver, nouvelles cartes, mini-jeux…'+'</small></span></button>';
 }
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action]') : null; if(!el) return;

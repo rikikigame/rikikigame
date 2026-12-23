@@ -125,7 +125,9 @@ function renderInner(){
     document.documentElement.classList.toggle('is-home', screen==='entry'); // v38 : accueil « Nuit »
     document.documentElement.classList.toggle('in-casino', !!(gameDoc && typeof miniOn === 'function' && miniOn(gameDoc))); // 1.11.1 : la pastille de chat se range au-dessus des boutons
   }catch(e){}
-  var showDeck = (screen==='entry' && casinoVisible()) ? 'casino' : chosenDeck; // 1.11.1 : l'accueil reste Casino ; le paquet choisi s'applique en partie
+  // 1.20.0 : l'accueil suit la saison (sinon le paquet choisi) ; les mini-jeux gardent l'ambiance Casino ; en partie, le paquet choisi
+  var inMini = screen==='game' && !!gameDoc && miniOn(gameDoc);
+  var showDeck = (screen==='entry' && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
   if(showDeck !== deckTheme){ deckTheme = showDeck; applyDeckTheme(); }
   renderIntroLayer();
   if(fatalError){ app.innerHTML = renderFatalError(); return; }

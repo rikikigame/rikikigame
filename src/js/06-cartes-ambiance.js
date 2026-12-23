@@ -4,7 +4,7 @@
    moins d'animations. Appelé par applyDeckTheme (06-cartes-cafe.js). */
 function ambientFx(theme){
   var el = document.getElementById('amb-fx');
-  if(theme === 'hallo'){ if(el) el.remove(); return; } // Halloween a son propre fond (halloFx)
+  if(theme === 'hallo' || theme === 'noel'){ if(el) el.remove(); return; } // Halloween et Noël ont leur propre fond (halloFx, noelFx)
   if(el && el.getAttribute('data-theme') === theme && (theme !== 'casino' || el.querySelector('.amb-wheel') || typeof RL_WHEEL_ORDER === 'undefined')) return;
   if(el) el.remove();
   if(!document.body) return;

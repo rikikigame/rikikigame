@@ -1659,6 +1659,78 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 @keyframes atoutGlow{ 0%,100%{ box-shadow:0 0 0 3px #FFD76A, 0 0 0 5px rgba(8,26,18,0.5), 0 0 10px 3px rgba(255,215,106,0.55), 0 6px 14px rgba(0,0,0,0.35); } 50%{ box-shadow:0 0 0 3px #FFE98F, 0 0 0 5px rgba(8,26,18,0.5), 0 0 20px 7px rgba(255,225,120,0.9), 0 6px 14px rgba(0,0,0,0.35); } }
 @keyframes atoutShine{ 0%{ background-position:0 0, 0 0, 160% 0; opacity:0.6; } 50%{ opacity:1; } 70%,100%{ background-position:0 0, 0 0, -60% 0; opacity:0.6; } }
 @media (prefers-reduced-motion: reduce){ html .card.trump:not(.back), html .trump .card.trump-size, html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ animation:none; } }
+
+/* ===================== 1.20.0 : section « Mini-jeux » en bas de l'accueil ===================== */
+.home-c .hc-mini-head{ margin:0 0 8px; font-family:inherit; font-size:15px; font-weight:800; }
+.hc-mini-row{ width:100%; display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px; border:1px solid rgba(227,193,88,0.28); background:rgba(0,0,0,0.28); color:#EEF0F6; font:inherit; text-align:left; cursor:pointer; }
+.hc-mini-row:hover{ border-color:rgba(243,215,122,0.7); }
+.hc-mini-ico{ font-size:20px; } .hc-mini-txt{ flex:1; min-width:0; } .hc-mini-txt strong{ display:block; font-size:14px; } .hc-mini-txt small{ display:block; font-size:12px; opacity:0.8; }
+
+/* ===================== 1.20.0 : thème Noël, puis Hiver (data-season="hiver") ===================== */
+:root[data-deck="noel"]{ --nl-bg:#5E0C18 radial-gradient(130% 80% at 50% -10%, #C32031 0%, #8A1322 45%, #4A0912 100%); --nl-panel:#0F3B25; --nl-deep:#08261A; --nl-line:#2C6B49; --nl-soft:#F3D3CF; --nl-hero:linear-gradient(150deg, #2BA45F 0%, #1C7F47 55%, #0F5730 100%); --nl-btn1:#EE4452; --nl-btn2:#C51E2E; --nl-btn3:#7E0F1B;
+  --sand:#4A0912; --sand-2:#5E0C18; --paper:#0F3B25; --line:#2C6B49; --brick:#FF8A80; --brass:#FFE3A0; }
+:root[data-deck="noel"][data-season="hiver"]{ --nl-bg:#0C1E3A radial-gradient(130% 80% at 50% -10%, #3F7FC0 0%, #1D4678 45%, #0A1A33 100%); --nl-panel:#153256; --nl-deep:#0B1E38; --nl-line:#38649A; --nl-soft:#C9DDF2; --nl-hero:linear-gradient(150deg, #4A97DB 0%, #2C6CAE 55%, #1B4A80 100%); --nl-btn1:#4E9BE0; --nl-btn2:#2B70B5; --nl-btn3:#173F6B;
+  --sand:#0A1A33; --sand-2:#0C1E3A; --paper:#153256; --line:#38649A; --brick:#8CC6FF; --brass:#E6F1FF; }
+:root[data-deck="noel"][data-look="dark"]{ background:var(--nl-bg) fixed; }
+:root.is-home[data-deck="noel"]{ background:var(--nl-bg) fixed !important; }
+:root[data-deck="noel"][data-look="dark"] body, :root.is-home[data-deck="noel"] body{ background:transparent !important; }
+:root[data-deck="noel"][data-look="dark"] .card-panel, :root[data-deck="noel"][data-look="dark"] .modal, :root[data-deck="noel"][data-look="dark"] .roll-row, :root[data-deck="noel"][data-look="dark"] .bid-btn,
+:root[data-deck="noel"][data-look="dark"] .btn.secondary, :root[data-deck="noel"][data-look="dark"] .code-pill{ background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%), var(--nl-panel); border-color:var(--nl-line); }
+:root[data-deck="noel"][data-look="dark"] .felt{ background:var(--nl-panel); border-color:var(--nl-line); box-shadow:inset 0 0 0 1px rgba(255,227,160,0.16); }
+:root[data-deck="noel"][data-look="dark"] input[type=text], :root[data-deck="noel"][data-look="dark"] input[type=number], :root[data-deck="noel"][data-look="dark"] input[type=password],
+:root[data-deck="noel"][data-look="dark"] select, :root[data-deck="noel"][data-look="dark"] textarea{ background:var(--nl-deep); border-color:var(--nl-line); }
+:root[data-deck="noel"][data-look="dark"] .btn.secondary.active, :root[data-deck="noel"][data-look="dark"] .bid-btn.picked, :root[data-deck="noel"][data-look="dark"] .roll-row.active{ background:#FFD98A; border-color:#FFD98A; color:#2A1405; }
+:root[data-deck="noel"][data-look="dark"] .roll-row.active .mt, :root[data-deck="noel"][data-look="dark"] .roll-row.active .tag{ color:rgba(42,20,5,0.78); }
+:root[data-deck="noel"] .btn:not(.ghost):not(.secondary):not(.rl-chipbtn){ background:linear-gradient(180deg, var(--nl-btn1), var(--nl-btn2)); color:#FFFFFF; text-shadow:0 1px 0 rgba(0,0,0,0.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 0 var(--nl-btn3), 0 10px 18px rgba(0,0,0,0.35); }
+:root[data-deck="noel"] .intro{ background:var(--nl-bg); }
+/* cartes */
+:root[data-deck="noel"] .card.back{ background:var(--noel-back) center/cover no-repeat, #B51A28; border:3px solid #FFFFFF; overflow:hidden; }
+:root[data-deck="noel"] .card.back::before{ display:none; }
+:root[data-deck="noel"] .card.back::after{ content:"Rikiki"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; transform:rotate(-10deg); font-family:'Sacramento', cursive; font-size:calc(var(--w) * 0.34); color:#FFF3D0; text-shadow:0 1px 3px rgba(0,0,0,0.5); }
+:root[data-deck="noel"] .card.mini.back::after{ display:none; }
+:root[data-deck="noel"] .card.cafe-ace .corner{ color:#F3D77A !important; }
+/* accueil */
+:root[data-deck="noel"] .home-c{ padding-top:40px; padding-bottom:210px; }
+:root[data-deck="noel"] .hc-title{ background:linear-gradient(180deg, #FFFFFF 0%, #FFF6DC 50%, #FFD98A 100%); -webkit-background-clip:text; background-clip:text; }
+:root[data-deck="noel"] .hc-suits span{ color:#FFFFFF; } :root[data-deck="noel"] .hc-suits .r{ color:#FFB3A8; }
+:root[data-deck="noel"] .hf-empty, :root[data-deck="noel"] .hc-tag, :root[data-deck="noel"] .hc-hi, :root[data-deck="noel"] .hc-state, :root[data-deck="noel"] .hc-tile-sub{ color:var(--nl-soft); }
+:root[data-deck="noel"] .hc-foot{ color:#FFFFFF; background:var(--nl-deep); border:1px solid var(--nl-line); border-radius:14px; padding:10px 14px; }
+:root[data-deck="noel"] .hc-legal{ background:var(--nl-deep); border-radius:14px; padding:8px 12px; }
+:root[data-deck="noel"] .hc-lang button{ border-color:var(--nl-line); } :root[data-deck="noel"] .hc-lang button.on{ background:var(--nl-line); }
+:root[data-deck="noel"] .hc-tile, :root[data-deck="noel"] .hc-hero{ position:relative; overflow:hidden; }
+:root[data-deck="noel"] .hc-tile, :root[data-deck="noel"] .hc-join, :root[data-deck="noel"] .tt-hello, :root[data-deck="noel"] .hc-avatar, :root[data-deck="noel"] .hc-snd, :root[data-deck="noel"] .hc-mini-row, :root[data-deck="noel"] .home-c input.hc-name-input, :root[data-deck="noel"] .poll-banner{ background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 45%), var(--nl-panel); border-color:var(--nl-line); }
+:root[data-deck="noel"] .home-c .hc-join input[type=text]{ background:var(--nl-deep); }
+:root[data-deck="noel"] .hc-join button{ background:#FFD98A; color:#2A1405; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile{ padding-top:22px; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile::before, :root[data-deck="noel"] .hc-hero::before{ content:""; position:absolute; left:0; right:0; top:0; height:14px; background:var(--noel-cap) 0 0/160px 14px repeat-x; pointer-events:none; z-index:1; }
+:root[data-deck="noel"] .home-c > .hc-tiles .hc-tile:nth-child(even)::before{ background-position-x:-70px; }
+:root[data-deck="noel"] .hc-hero{ background:var(--nl-hero); color:#FFFFFF; }
+:root[data-deck="noel"] .hc-card{ color:#0E1320; } :root[data-deck="noel"] .hc-card.red{ color:#C23A22; }
+/* décor : paysage derrière, neige et traîneau devant l'accueil (derrière la table pendant une partie) */
+#noel-bg, #noel-fx{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+:root.is-home #noel-fx{ z-index:3; }
+.nl-scene{ position:absolute; left:50%; bottom:0; width:max(100vw, 860px); height:clamp(170px, 26vh, 300px); transform:translateX(-50%); overflow:visible; }
+:root:not(.is-home) .nl-scene{ opacity:0.55; } :root:not(.is-home) .nl-sleigh, :root:not(.is-home) .nl-gift{ display:none; } /* rien qui passe derrière la table pendant une partie */
+.nl-lights{ position:absolute; left:0; right:0; top:0; height:40px; background:var(--noel-lights-a) 0 0/200px 40px repeat-x; animation:nlBlink 2.4s ease-in-out infinite; }
+.nl-lights.b{ background-image:var(--noel-lights-b); animation-delay:-1.2s; }
+.nl-b0{ animation:nlBlink 2.4s ease-in-out infinite; } .nl-b1{ animation:nlBlink 2.4s ease-in-out -1.2s infinite; }
+@keyframes nlBlink{ 0%, 100%{ opacity:1; } 50%{ opacity:0.45; } }
+.nl-snow{ position:absolute; top:-20px; width:var(--s); height:var(--s); border-radius:50%; background:#FFFFFF; opacity:0.6; will-change:transform; animation:nlFall linear infinite; }
+.nl-snow.star{ width:calc(var(--s) + 12px); height:calc(var(--s) + 12px); border-radius:0; background:var(--noel-flake) center/contain no-repeat; }
+@keyframes nlFall{ 0%{ transform:translate3d(0,0,0) rotate(0); } 50%{ transform:translate3d(var(--dx),55vh,0) rotate(120deg); } 100%{ transform:translate3d(0,calc(100vh + 40px),0) rotate(240deg); } }
+/* le traîneau traverse en 13 s, toutes les 26 s ; chaque cadeau tombe quand il passe au-dessus */
+.nl-sleigh{ position:absolute; left:0; top:9vh; width:min(56vw, 340px); will-change:transform; animation:nlFly 26s linear infinite; }
+.nl-sleigh b{ display:block; animation:nlBob 2.2s ease-in-out infinite; } .nl-sleigh svg{ display:block; width:100%; overflow:visible; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+.nl-leg{ transform-box:fill-box; transform-origin:50% 0; animation:nlLeg 0.5s ease-in-out infinite alternate; } .nl-leg.b{ animation-direction:alternate-reverse; }
+@keyframes nlFly{ 0%{ transform:translate3d(-60vw,5vh,0); } 25%{ transform:translate3d(20vw,-2vh,0); } 50%, 100%{ transform:translate3d(105vw,-6vh,0); } }
+@keyframes nlBob{ 0%, 100%{ transform:translateY(0) rotate(-2deg); } 50%{ transform:translateY(-8px) rotate(1deg); } }
+@keyframes nlLeg{ from{ transform:rotate(-14deg); } to{ transform:rotate(14deg); } }
+.nl-gift{ position:absolute; top:14vh; width:34px; opacity:0; animation:26s linear infinite; }
+.nl-gift.g0{ left:14vw; animation-name:nlGift0; } .nl-gift.g1{ left:46vw; animation-name:nlGift1; } .nl-gift.g2{ left:78vw; animation-name:nlGift2; }
+@keyframes nlGift0{ 0%, 23%{ opacity:0; transform:translateY(0); } 24%{ opacity:1; } 52%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 53%, 100%{ opacity:0; transform:translateY(92vh); } }
+@keyframes nlGift1{ 0%, 33%{ opacity:0; transform:translateY(0); } 34%{ opacity:1; } 62%{ opacity:1; transform:translateY(92vh) rotate(-200deg); } 63%, 100%{ opacity:0; transform:translateY(92vh); } }
+@keyframes nlGift2{ 0%, 42%{ opacity:0; transform:translateY(0); } 43%{ opacity:1; } 71%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 72%, 100%{ opacity:0; transform:translateY(92vh); } }
+@media (prefers-reduced-motion:reduce){ #noel-fx{ display:none; } .nl-lights, .nl-b0, .nl-b1{ animation:none; } }
 </style>
 <a class="skip-link" href="#app">Aller au jeu</a>
 <main id="app" tabindex="-1"><div class="center-wrap"><span class="boot-suits" role="status" aria-label="Chargement du jeu">♠ ♥ ♣ ♦</span></div></main>
@@ -1704,7 +1776,7 @@ var prefillCode = '';
 //   MINEUR   = nouvelle fonction qui ne casse rien
 //   CORRECTIF= correction de bug
 // Les anciens numéros entiers (v1 à v79) valent 0.N.0 : toute version 1.x.x est donc « plus récente ».
-var APP_VERSION = '1.19.0';
+var APP_VERSION = '1.20.0';
 // 1.11.0 : le Mini casino (Casino de Fredo) est d'abord CACHÉ : il n'apparaît qu'avec le lien secret rikikigame.com/#casino (mémorisé sur l'appareil ; #casino-off le recache).
 // Pour le montrer à tout le monde : passer CASINO_PUBLIC à true et republier. Un ami peut rejoindre une partie de casino avec le code sans le lien secret.
 var CASINO_PUBLIC = true; // 1.12.0 : le casino est ouvert à tout le monde (mettre false pour le recacher : lien secret #casino)
@@ -1721,6 +1793,13 @@ function casinoVisible(){
     return r.show;
   }catch(e){ return CASINO_PUBLIC; }
 }
+// 1.20.0 : habillage de saison, automatique chaque année (heure de Bruxelles, UTC+1 en hiver) : 'noel' du 1er décembre au 6 janvier, 'hiver' du 7 janvier à fin février, '' sinon
+function seasonAt(ms){
+  var d = new Date(ms + 3600000), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  if(m === 12 || (m === 1 && day <= 6)) return 'noel';
+  return m <= 2 ? 'hiver' : '';
+}
+var SEASON = seasonAt(Date.now());
 function parseVersion(s){
   s = String(s==null ? '' : s).trim();
   var m = s.match(/^(\d+)\.(\d+)\.(\d+)/);
@@ -2322,6 +2401,7 @@ var EN_SUIT = { 'Cœur':'Hearts', 'Carreau':'Diamonds', 'Pique':'Spades', 'Trèf
 var EN_RANK = { 'As':'Ace', 'Roi':'King', 'Dame':'Queen', 'Valet':'Jack' };
 var EN_MONTHS = { 'janv. – mars':'Jan – Mar', 'avr. – juin':'Apr – Jun', 'juil. – sept.':'Jul – Sep', 'oct. – déc.':'Oct – Dec' };
 var I18N_EN = { exact: {
+  "Mini-jeux":"Mini-games", "Casino de Fredo":"Fredo's Casino", "🎄 Noël":"🎄 Christmas", "❄️ Hiver":"❄️ Winter", "Décor d'hiver, nouvelles cartes, mini-jeux…":"Winter look, new cards, mini-games…",
   'Suppression en cours…': 'Deleting…',
   'Oui, supprimer pour toujours': 'Yes, delete forever',
   '⚠️ Dernière confirmation : ton compte sera supprimé pour toujours.': '⚠️ Final confirmation: your account will be deleted forever.',
@@ -2740,7 +2820,7 @@ function pipsHtml(rank, sym){
    moins d'animations. Appelé par applyDeckTheme (06-cartes-cafe.js). */
 function ambientFx(theme){
   var el = document.getElementById('amb-fx');
-  if(theme === 'hallo'){ if(el) el.remove(); return; } // Halloween a son propre fond (halloFx)
+  if(theme === 'hallo' || theme === 'noel'){ if(el) el.remove(); return; } // Halloween et Noël ont leur propre fond (halloFx, noelFx)
   if(el && el.getAttribute('data-theme') === theme && (theme !== 'casino' || el.querySelector('.amb-wheel') || typeof RL_WHEEL_ORDER === 'undefined')) return;
   if(el) el.remove();
   if(!document.body) return;
@@ -2933,9 +3013,9 @@ function cafeBack(){
 // 1.8.0 : Halloween n'est le paquet PAR DÉFAUT que jusqu'au 31 octobre 2026 (heure de Bruxelles, soit avant le 1er novembre 00 h 00 UTC+1) ; ensuite c'est Café Jacquet.
 // Un choix déjà fait sur l'appareil (« hallo », « cafe » ou « classic ») est toujours gardé : Halloween reste disponible dans « Tes cartes ».
 var HALLO_DEFAULT_UNTIL = Date.UTC(2026, 9, 31, 23, 0, 0); // 1er nov. 2026, 00 h 00 à Bruxelles (UTC+1)
-var deckTheme = casinoVisible() ? 'casino' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.11.1 : Casino par défaut dès que le casino est visible (lien secret, puis pour tout le monde)
-try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
-var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil, lui, reste toujours en Casino (voir renderInner)
+var deckTheme = SEASON ? 'noel' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.20.0 : paquet de saison par défaut, sinon Café Jacquet (le paquet Casino est réservé aux mini-jeux, sauf choix du joueur)
+try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
+var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil suit la saison et les mini-jeux gardent le Casino (voir renderInner)
 var CAFE_IMG = {};
 // symbole d'une couleur : texte (♠ ♥ ♦ ♣) ou, en thème Halloween, petit dessin (cœur brisé, tombe, fourche, chauve-souris)
 function suitGlyph(suit){ return deckTheme==='hallo' ? halloSymInline(suit) : (deckTheme==='casino' ? casinoSymInline(suit) : SUIT_SYMBOL[suit]); } // 1.11.0 : jetons de casino
@@ -2945,6 +3025,7 @@ function cafeArt(card){
   var k = deckTheme + card.suit + card.rank;
   if(deckTheme === 'hallo'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = halloArt(card); return CAFE_IMG[k]; }
   if(deckTheme === 'casino'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = casinoArt(card); return CAFE_IMG[k]; }
+  if(deckTheme === 'noel'){ if(!(k in CAFE_IMG)) CAFE_IMG[k] = noelArt(card); return CAFE_IMG[k]; }
   if(!(k in CAFE_IMG)) CAFE_IMG[k] = card.rank==='K' ? cafeUri(cafeAlbert(card.suit)) : card.rank==='J' ? cafeUri(cafeFredo(card.suit)) : card.rank==='Q' ? cafeUri(cafeDame(card.suit)) : (card.suit+card.rank)==='SA' ? cafeUri(cafeAceSpade()) : null; // v71 : « k » porte le nom du thème (cafeSA) — l'ancien test k==='SA' ne réussissait plus depuis le thème Halloween
   return CAFE_IMG[k];
 }
@@ -2953,8 +3034,12 @@ function neonSpan(t){ var n = String(t||'').length; return '<span'+(n>14 ? ' sty
 function applyDeckTheme(){
   var r = document.documentElement; r.setAttribute('data-deck', deckTheme);
   if(typeof ambientFx==='function') ambientFx(deckTheme); // 1.11.0 : symboles / jetons qui flottent (autres paquets que Halloween)
+  if(typeof noelFx==='function' && typeof NOEL_FLAKES!=='undefined'){ // 1.20.0 : neige, sapins, traîneau
+    if(deckTheme==='noel' && !applyDeckTheme.doneN){ applyDeckTheme.doneN = true; noelVars(r); }
+    noelFx(deckTheme==='noel');
+  }
   if(typeof halloFx==='function') halloFx(deckTheme==='hallo'); // v64 : chauves-souris et citrouilles du fond animé
-  var tcm = document.querySelector('meta[name="theme-color"]'); if(tcm) tcm.setAttribute('content', deckTheme==='hallo' ? '#12030A' : (deckTheme==='casino' ? '#06120C' : '#0E1320')); // couleur de la barre du téléphone
+  var tcm = document.querySelector('meta[name="theme-color"]'); if(tcm) tcm.setAttribute('content', deckTheme==='hallo' ? '#12030A' : (deckTheme==='casino' ? '#06120C' : (deckTheme==='noel' ? (SEASON==='hiver' ? '#0C1E3A' : '#5E0C18') : '#0E1320'))); // couleur de la barre du téléphone
   if(deckTheme==='cafe' && !applyDeckTheme.done){ applyDeckTheme.done = true; r.style.setProperty('--cafe-back', 'url("' + cafeUri(cafeBack()) + '")'); }
   if(deckTheme==='casino' && !applyDeckTheme.doneC && typeof CASINO_GOLD!=='undefined'){ applyDeckTheme.doneC = true; r.style.setProperty('--casino-back', 'url("' + cafeUri(casinoBack()) + '")'); } // 1.11.0
   if(deckTheme==='hallo' && !applyDeckTheme.doneH && typeof halloBack==='function'){ // v64 : dos des cartes + toiles d'araignée du fond de jeu
@@ -2966,11 +3051,12 @@ function applyDeckTheme(){
   }
 }
 applyDeckTheme();
-function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
+function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
   var peek = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}].map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + '<div class="card back peek"></div>';
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
     + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(deckTheme==='casino')+'"'+(deckTheme==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
+    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(deckTheme==='noel')+'"'+(deckTheme==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
     + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(deckTheme==='cafe')+'"'+(deckTheme==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
     + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(deckTheme==='hallo')+'"'+(deckTheme==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
     + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(deckTheme==='classic')+'"'+(deckTheme==='classic'?' class="on"':'')+'>Classique</button></span>'
@@ -2989,9 +3075,9 @@ function cardHtml(card, opts){
   if(deckTheme==='casino' && !art){ sym = SUIT_SYMBOL[card.suit]; corner = '<span>'+r+'</span><span class="s">'+sym+'</span>'; } // 1.11.0 : cartes numérotées = signes classiques, jetons seulement sur les figures et l'as
   var middle;
   if(cafe && face){
-    var hl = deckTheme==='hallo', cs = deckTheme==='casino', wk = hl ? 'hwall' : (cs ? 'cwall' : 'wall');
-    CAFE_IMG[wk] = CAFE_IMG[wk] || cafeUri(hl ? halloWall() : (cs ? casinoWall() : cafeWall()));
-    middle = '<div class="art" style="background-image:url(\''+CAFE_IMG[wk]+'\')"></div><div class="cafe-neon" data-noi18n>'+neonSpan((hl ? HALLO_NEON : (cs ? CASINO_NEON : CAFE_NEON))[card.rank])+'</div>'
+    var hl = deckTheme==='hallo', cs = deckTheme==='casino', nl = deckTheme==='noel', wk = hl ? 'hwall' : (cs ? 'cwall' : (nl ? 'nwall' : 'wall'));
+    CAFE_IMG[wk] = CAFE_IMG[wk] || cafeUri(hl ? halloWall() : (cs ? casinoWall() : (nl ? noelWall() : cafeWall())));
+    middle = '<div class="art" style="background-image:url(\''+CAFE_IMG[wk]+'\')"></div><div class="cafe-neon" data-noi18n>'+neonSpan((hl ? HALLO_NEON : (cs ? CASINO_NEON : (nl ? NOEL_NEON : CAFE_NEON)))[card.rank])+'</div>'
       + '<div class="art" style="background-image:url(\''+art+'\')"></div>';
   }
   else if(art) middle = '<div class="art" style="background-image:url(\''+art+'\')"></div>';
@@ -3516,6 +3602,130 @@ function halloFx(on){
 }
 
 if(deckTheme==='hallo') applyDeckTheme(); // le dessin du dos n'était pas encore défini quand applyDeckTheme() a tourné dans le fichier précédent
+/* ===================== 1.20.0 : thème « Noël » puis « Hiver » (dessins SVG générés dans le code) =====================
+   Un seul paquet (deckTheme === 'noel'), deux habillages selon la date (seasonAt, 01-constantes.js) :
+   - Noël (1er décembre → 6 janvier) : rouge et vert sapin, neige, guirlande, sapins décorés, cadeaux, traîneau qui traverse le ciel ;
+   - Hiver (7 janvier → fin février) : bleu nuit, neige et sapins enneigés, sans père Noël ni cadeaux.
+   Mêmes personnages que le Café Jacquet : Albert en père Noël, Monique en bonnet rouge, Fredo en lutin.
+   Chargé après 06-cartes-cafe.js (il réutilise cafeAlbert, cafeDame, cafeFredo, cafeUri, CAFE_SUIT_PATH). */
+var NOEL_WINTER = SEASON === 'hiver';
+var NOEL_NEON = { K:'', J:'', Q:'' }; // pas d'enseigne : la guirlande prend sa place
+
+// ---- cartes ----
+function noelHat(dy, base, shade, pom){ // bonnet : cône qui retombe à droite, bord en fourrure, pompon
+  return '<g transform="translate(0 '+dy+')"><path d="M44 62C46 18 78-14 116-10c34 4 50 34 50 68-10-14-20-22-32-24l8 28z" fill="'+base+'"/>'
+    + '<path d="M116-10c34 4 50 34 50 68-10-14-20-22-32-24-2-16-8-32-18-44z" fill="'+shade+'"/>'
+    + '<circle cx="163" cy="62" r="13" fill="'+pom+'"/>'
+    + '<rect x="36" y="48" width="124" height="24" rx="12" fill="#FFFFFF"/><path d="M44 66c30 5 78 5 108 0" stroke="#D5DEE8" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+}
+var NOEL_BEARD = '<path fill-rule="evenodd" d="M50 112c4 14 14 20 26 18 10-2 16-6 24-6s14 4 24 6c12 2 22-4 26-18 8 40-14 84-50 90-36-6-58-50-50-90zM72 138c13 18 43 18 56 0z" fill="#FFFFFF"/>'
+  + '<path d="M64 160c6 14 14 22 24 28M136 160c-6 14-14 22-24 28M100 164v28" stroke="#D5DEE8" stroke-width="3" fill="none" stroke-linecap="round"/>';
+function noelDress(svg, extra){ return svg.replace('</svg></g>', extra + '</svg></g>'); } // ajoute le déguisement dans le portrait (repère 200 × 240)
+function noelArt(card){
+  var s = card.suit, red = NOEL_WINTER ? ['#2F6FB5','#235489'] : ['#D0202E','#9E1420'], green = NOEL_WINTER ? ['#5B7FA6','#456384'] : ['#1F8A4C','#156237'];
+  if(card.rank==='K') return cafeUri(noelDress(cafeAlbert(s), (NOEL_WINTER ? '' : NOEL_BEARD) + noelHat(0, red[0], red[1], '#FFFFFF')));
+  if(card.rank==='Q') return cafeUri(noelDress(cafeDame(s), noelHat(-2, red[0], red[1], '#FFFFFF')));
+  if(card.rank==='J') return cafeUri(noelDress(cafeFredo(s), noelHat(-4, green[0], green[1], NOEL_WINTER ? '#FFFFFF' : '#E8B83A')));
+  return s+card.rank==='SA' ? cafeUri(noelAceSpade()) : null;
+}
+function noelFlake(x, y, r, color, w){
+  var d = ''; for(var i=0;i<6;i++) d += '<path transform="rotate('+(i*60)+')" d="M0 0V-10M0-6l-3-3M0-6l3-3"/>';
+  return '<g transform="translate('+x+' '+y+') scale('+(r/10)+')" stroke="'+color+'" stroke-width="'+(w||1.6)+'" stroke-linecap="round" fill="none">'+d+'</g>';
+}
+function noelWall(){ // mur de briques et guirlande lumineuse
+  var c = NOEL_WINTER ? ['#24508C','#163258'] : ['#8E1B28','#5A0E18'], bulbs = ['#FFD35A','#5BD48A','#7CC4FF','#FF7A6E'], h = '';
+  for(var i=0;i<7;i++) h += '<circle cx="'+(35+i*11.6)+'" cy="'+(i%2 ? 35 : 31)+'" r="2.3" fill="'+bulbs[i%4]+'"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 196"><defs><pattern id="nlW" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="'+c[0]+'"/><path d="M0 0.8H40M0 10H40M0 19.2H40M10 0V10M30 10V20" stroke="'+c[1]+'" stroke-width="1.6"/></pattern></defs>'
+    + '<rect width="140" height="196" fill="#FBF7F0"/><rect x="30" y="22" width="80" height="152" rx="16" fill="url(#nlW)"/>'
+    + '<path d="M30 28q12 8 23 3t23 2 34-3" stroke="#12351F" stroke-width="1.4" fill="none"/>'+h+'</svg>';
+}
+function noelBack(){ // dos : flocons sur fond rouge (ou bleu), double filet doré ; « Rikiki » est posé par le CSS
+  var c = NOEL_WINTER ? ['#1F4F8F','#12305C'] : ['#B51A28','#7C0F1A'], f = '';
+  [[30,30,10],[70,22,7],[110,34,10],[22,72,7],[118,76,7],[24,126,8],[116,124,8],[34,166,10],[72,174,7],[108,164,10]].forEach(function(p){ f += noelFlake(p[0], p[1], p[2], '#FFFFFF', 1.4); });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 196"><defs><radialGradient id="nlB"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient></defs>'
+    + '<rect width="140" height="196" fill="url(#nlB)"/><rect x="6" y="6" width="128" height="184" rx="8" fill="none" stroke="#E8C66A" stroke-width="1.6"/><rect x="10" y="10" width="120" height="176" rx="6" fill="none" stroke="#E8C66A" stroke-width="0.6"/><g opacity="0.8">'+f+'</g></svg>';
+}
+function noelAceSpade(){ // as de pique : un grand pique décoré comme un sapin
+  var c = NOEL_WINTER ? ['#0F2444','#2E6CB0','#CFE6FF'] : ['#4A0A14','#1C7A43','#E8C66A'], b = '';
+  [[56,96,'#FFD35A'],[84,82,'#E5485C'],[70,112,'#7CC4FF'],[46,116,'#E5485C'],[95,108,'#FFD35A'],[62,72,'#E5485C'],[78,58,'#FFD35A']].forEach(function(p){ b += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+(NOEL_WINTER ? '#EAF5FF' : p[2])+'"/>'; });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 196"><rect width="140" height="196" fill="'+c[0]+'"/><rect x="6" y="6" width="128" height="184" rx="9" fill="none" stroke="#E8C66A" stroke-width="1.4"/>'
+    + noelFlake(30, 58, 6, '#FFFFFF') + noelFlake(110, 58, 6, '#FFFFFF') + noelFlake(26, 142, 5, '#FFFFFF') + noelFlake(114, 142, 5, '#FFFFFF')
+    + '<path transform="translate(14 38) scale(1.12)" d="'+CAFE_SUIT_PATH.S+'" fill="'+c[1]+'" stroke="#E8C66A" stroke-width="2"/>'
+    + '<path d="M48 82q22 14 46 0M34 102q36 18 74 0" stroke="'+c[2]+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+b
+    + '<path transform="translate(70 40)" d="M0-13 3.6-4 13-4 5.6 2 8.4 11 0 5.6-8.4 11-5.6 2-13-4-3.6-4z" fill="#FFD35A" stroke="#8A5A12" stroke-width="1"/>'
+    + '<text x="66" y="172" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="800" font-size="6.2" letter-spacing="0" fill="#E8C66A">QUI COUPE GAGNE</text></svg>';
+}
+
+// ---- décor ----
+function noelGift(x, y, w, h, color, ribbon){ // cadeau posé : (x, y) = coin bas gauche
+  return '<g transform="translate('+x+' '+(y-h)+')"><rect width="'+w+'" height="'+h+'" rx="3" fill="'+color+'"/><rect x="'+(w*0.42)+'" width="'+(w*0.16)+'" height="'+h+'" fill="'+ribbon+'"/><rect x="-3" y="0" width="'+(w+6)+'" height="'+(h*0.22)+'" rx="3" fill="'+color+'"/><rect x="-3" y="0" width="'+(w+6)+'" height="'+(h*0.22)+'" rx="3" fill="#000" opacity="0.12"/><rect x="'+(w*0.42)+'" width="'+(w*0.16)+'" height="'+(h*0.22)+'" fill="'+ribbon+'"/>'
+    + '<path d="M'+(w/2)+' 0c-4-14-20-14-16-4 2 4 10 4 16 4 6 0 14 0 16-4 4-10-12-10-16 4z" fill="none" stroke="'+ribbon+'" stroke-width="3.4" stroke-linejoin="round"/></g>';
+}
+function noelFir(x, y, s, deco){ // sapin enneigé : (x, y) = pied du tronc, s = échelle
+  var g = NOEL_WINTER ? '#1D4A5C' : '#17603A', d = NOEL_WINTER ? '#163A4A' : '#0F4629', b = '';
+  if(deco){
+    [[-14,-104,'#FF5A5F'],[10,-96,'#FFD35A'],[-26,-66,'#FFD35A'],[2,-60,'#7CC4FF'],[26,-64,'#FF5A5F'],[-38,-26,'#7CC4FF'],[-10,-22,'#FF5A5F'],[18,-28,'#FFD35A'],[42,-24,'#FF5A5F']].forEach(function(p, i){ b += '<circle class="nl-b'+(i%2)+'" cx="'+p[0]+'" cy="'+p[1]+'" r="4.6" fill="'+p[2]+'"/>'; });
+    b += '<path transform="translate(0 -146)" d="M0-13 3.6-4 13-4 5.6 2 8.4 11 0 5.6-8.4 11-5.6 2-13-4-3.6-4z" fill="#FFD35A"/>';
+  }
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-7" y="-14" width="14" height="16" fill="#5A3A22"/>'
+    + '<path d="M0-78 58-10Q0 4-58-10z" fill="'+d+'"/><path d="M0-112 44-50Q0-36-44-50z" fill="'+g+'"/><path d="M0-142 30-88Q0-76-30-88z" fill="'+g+'"/>'
+    + '<path d="M0-142 16-113Q8-106 0-112-8-104-16-113zM-44-50-32-67Q-22-52-12-62-4-50 6-60 20-50 32-67L44-50Q0-36-44-50zM-58-10-44-26Q-30-10-16-20 0-6 16-20 30-10 44-26L58-10Q0 4-58-10z" fill="#FFFFFF" opacity="0.92"/>'+b+'</g>';
+}
+function noelSceneSvg(){ // paysage du bas de l'écran
+  var on = !NOEL_WINTER, h = '<path d="M0 190Q200 110 430 170T860 150 1200 180V300H0z" fill="'+(on ? '#C9D6E6' : '#8FB2D6')+'"/>';
+  h += noelFir(120, 200, 0.9) + noelFir(300, 178, 0.6) + noelFir(905, 172, 0.6) + noelFir(1080, 190, 0.95);
+  h += '<path d="M0 230Q260 170 600 220T1200 214V300H0z" fill="#EDF4FB"/>';
+  h += noelFir(470, 236, 1.15, on) + noelFir(735, 238, 1.3, on) + noelFir(210, 236, 1.1, on) + noelFir(985, 238, 1.15, on);
+  h += '<path d="M0 262Q300 226 620 254T1200 248V300H0z" fill="#FFFFFF"/>';
+  if(on) h += noelGift(536, 268, 40, 34, '#D0202E', '#FFD35A') + noelGift(584, 272, 30, 24, '#2F6FB5', '#FFFFFF') + noelGift(622, 270, 46, 42, '#1F8A4C', '#FFD35A') + noelGift(250, 268, 36, 30, '#1F8A4C', '#FFFFFF') + noelGift(294, 270, 28, 24, '#D0202E', '#FFFFFF') + noelGift(890, 268, 40, 34, '#D0202E', '#FFFFFF') + noelGift(940, 270, 28, 22, '#E8B83A', '#D0202E');
+  return '<svg class="nl-scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">'+h+'</svg>';
+}
+function noelDeer(x, y, red){
+  return '<g transform="translate('+x+' '+y+')"><g stroke="#6B4022" stroke-width="3.4" stroke-linecap="round" fill="none"><path class="nl-leg" d="M8 20-4 32M12 20 6 35"/><path class="nl-leg b" d="M34 20 46 30M30 20 38 34"/></g>'
+    + '<ellipse cx="21" cy="14" rx="18" ry="9" fill="#9A6236"/><path d="M32 12 42-6 50-2 40 18z" fill="#9A6236"/><ellipse cx="50" cy="-6" rx="9" ry="5.6" fill="#A86E40"/>'
+    + '<path d="M44-10C40-20 42-24 38-28M42-18 48-25M47-11C48-20 54-22 54-28M50-19 58-21" stroke="#E2C79A" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="50" cy="-8" r="1.3" fill="#1B120C"/><circle cx="59" cy="-6" r="'+(red ? 3.4 : 2)+'" fill="'+(red ? '#FF3B3B' : '#2A1B12')+'"/><path d="M35 4 43 9" stroke="#D0202E" stroke-width="3.4"/><path d="M3 10-2 5" stroke="#F3E7D3" stroke-width="4" stroke-linecap="round"/></g>';
+}
+function noelSleighSvg(){ // père Noël et ses trois rennes, vers la droite
+  return '<svg viewBox="0 0 360 110"><path d="M96 62Q180 40 330 54" stroke="#E8C66A" stroke-width="1.8" fill="none"/>'
+    + noelDeer(140, 50) + noelDeer(210, 46) + noelDeer(282, 48, true)
+    // sac de cadeaux, père Noël, traîneau
+    + '<path d="M8 62C0 36 14 20 30 22c18 2 24 22 18 42z" fill="#8A5A2E"/><path d="M22 24c4 4 12 4 16 0" stroke="#E8C66A" stroke-width="3" fill="none"/>' + noelGift(8, 28, 14, 12, '#2F6FB5', '#FFD35A')
+    + '<path d="M50 72c-2-24 6-34 18-34s20 12 18 34z" fill="#D0202E"/><path d="M76 48 98 58" stroke="#D0202E" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="59" r="4.4" fill="#FFFFFF"/><rect x="50" y="60" width="36" height="5" fill="#1B120C"/>'
+    + '<circle cx="70" cy="28" r="10" fill="#F0BE9C"/><path d="M60 28c0 14 6 20 12 20s10-8 9-17c-4 4-8 2-10 0-4 2-8 0-11-3z" fill="#FFFFFF"/><circle cx="74" cy="26" r="1.3" fill="#1B120C"/>'
+    + '<path d="M59 22C60 8 72 4 80 10 70 10 82 18 82 22z" fill="#D0202E"/><path d="M62 10C54 8 48 12 46 18" stroke="#D0202E" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="45" cy="20" r="4" fill="#FFFFFF"/><rect x="57" y="19" width="27" height="6" rx="3" fill="#FFFFFF"/>'
+    + '<path d="M4 58C2 84 18 90 40 90h48c18 0 24-14 20-30-6 10-14 12-24 12H40C24 72 14 70 4 58z" fill="#B51A28" stroke="#E8C66A" stroke-width="2.4"/>'
+    + '<path d="M30 90v10M84 90v10M10 100h96c12 0 16-8 12-16" stroke="#E8C66A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+}
+function noelLightsUri(odd){ // guirlande du haut : deux calques (une ampoule sur deux) qui clignotent en alternance
+  var cols = odd ? ['#5BD48A','#FF7A6E'] : ['#FFD35A','#7CC4FF'], x = odd ? [75, 175] : [25, 125], y = 17;
+  return cafeUri('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40">'+(odd ? '' : '<path d="M0 4Q50 26 100 4T200 4" transform="translate(0 0)" stroke="#0D2B1A" stroke-width="2.4" fill="none"/>')
+    + x.map(function(cx, i){ return '<g><circle cx="'+cx+'" cy="'+y+'" r="11" fill="'+cols[i]+'" opacity="0.25"/><ellipse cx="'+cx+'" cy="'+y+'" rx="4.6" ry="6.4" fill="'+cols[i]+'"/></g>'; }).join('')+'</svg>');
+}
+function noelCapUri(){ // neige posée sur le haut des tuiles
+  return cafeUri('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="16" viewBox="0 0 160 16" preserveAspectRatio="none"><path d="M0 0H160V6C150 6 150 11 142 11S132 7 122 7 112 15 102 15 92 7 82 7 72 10 62 10 54 6 44 6 34 13 24 13 12 6 0 6z" fill="#FFFFFF"/></svg>');
+}
+var NOEL_FLAKES = 26;
+function noelFx(on){ // #noel-bg : paysage, derrière le jeu ; #noel-fx : neige et traîneau, devant l'accueil mais derrière la table en partie (CSS)
+  var bg = document.getElementById('noel-bg'), fx = document.getElementById('noel-fx');
+  if(!on){ if(bg) bg.remove(); if(fx) fx.remove(); return; }
+  if(bg || !document.body) return;
+  var h = '<div id="noel-bg" aria-hidden="true">'+(NOEL_WINTER ? '' : '<i class="nl-lights a"></i><i class="nl-lights b"></i>')+noelSceneSvg()+'</div><div id="noel-fx" aria-hidden="true">';
+  for(var k=0;k<NOEL_FLAKES;k++){ // position et vitesse fixes (pas de hasard) : 37 et 100 sont premiers entre eux, les flocons se répartissent
+    var size = 3 + (k*7)%6, dur = 9 + (k*5)%12;
+    h += '<i class="nl-snow'+(k%6===0 ? ' star' : '')+'" style="left:'+((k*37)%100)+'vw;--s:'+size+'px;--dx:'+(((k*13)%14)-7)+'vw;animation-duration:'+dur+'s;animation-delay:-'+((k*3.7)%dur).toFixed(1)+'s;"></i>';
+  }
+  if(!NOEL_WINTER) h += '<i class="nl-sleigh"><b>'+noelSleighSvg()+'</b></i>'
+    + [['#D0202E','#FFD35A'],['#1F8A4C','#FFFFFF'],['#2F6FB5','#FFD35A']].map(function(c, i){ return '<i class="nl-gift g'+i+'"><svg viewBox="-6 -20 52 58">'+noelGift(0, 36, 40, 34, c[0], c[1])+'</svg></i>'; }).join('');
+  document.body.insertAdjacentHTML('beforeend', h+'</div>');
+}
+function noelVars(r){ // images utilisées par le CSS (une seule fois)
+  r.setAttribute('data-season', NOEL_WINTER ? 'hiver' : 'noel');
+  r.style.setProperty('--noel-back', 'url("'+cafeUri(noelBack())+'")'); r.style.setProperty('--noel-cap', 'url("'+noelCapUri()+'")');
+  r.style.setProperty('--noel-lights-a', 'url("'+noelLightsUri(false)+'")'); r.style.setProperty('--noel-lights-b', 'url("'+noelLightsUri(true)+'")');
+  r.style.setProperty('--noel-flake', 'url("'+cafeUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'+noelFlake(12, 12, 10, '#FFFFFF', 2)+'</svg>')+'")');
+}
+if(deckTheme==='noel') applyDeckTheme(); // les dessins n'étaient pas encore définis au premier appel
 /* ===================== local mock (standalone/offline testing) ===================== */
 var MOCK_PREFIX = 'rikiki_mockdb::';
 var mockListeners = {};
@@ -6779,16 +6989,18 @@ function renderEntry(){
     + '<button data-action="do-join">Rejoindre</button></div>';
   if(errorMsg) html += '<div class="error-text hc-error">'+esc(errorMsg)+'</div>';
   // --- modes ---
-  var tile = function(action, icon, title, sub){ return '<button class="hc-tile" data-action="'+action+'">'+homeIcon(icon, 22, deckTheme==='hallo' ? '#FF9A3C' : '#7CC4FF')+'<span class="hc-tile-txt"><span class="hc-tile-title">'+title+'</span><span class="hc-tile-sub">'+sub+'</span></span></button>'; };
+  var tile = function(action, icon, title, sub){ return '<button class="hc-tile" data-action="'+action+'">'+homeIcon(icon, 22, deckTheme==='hallo' ? '#FF9A3C' : (deckTheme==='noel' ? '#FFD98A' : '#7CC4FF'))+'<span class="hc-tile-txt"><span class="hc-tile-title">'+title+'</span><span class="hc-tile-sub">'+sub+'</span></span></button>'; };
   html += '<div class="hc-tiles">'
     + tile('do-create', 'plus', 'Créer une partie', 'Un code à partager')
     + tile('sheet-open', 'sheet', 'Vraies cartes', 'Le téléphone compte')
     + tile('league-openscreen', 'trophy', 'Ligue', 'Classement de la saison')
     + tile('tuto-open', 'book', 'Règles', 'Tuto animé · 1 min')
-    + '</div>'
-    + (casinoVisible() ? '<button class="hc-tile" data-action="minigames-open" style="width:100%; margin-top:10px;"><span style="font-size:22px;">🎰</span><span class="hc-tile-txt"><span class="hc-tile-title">Mini casino <span class="quick-chip">Nouveau</span></span><span class="hc-tile-sub">Poker · Blackjack · Roulette</span></span></button>' : '');
+    + '</div>';
   // --- amis ---
   html += renderHomeFriends();
+  // --- mini-jeux (1.20.0 : petite section en bas, le Rikiki reste au centre) ---
+  if(casinoVisible()) html += '<section class="hc-mini"><h2 class="hc-mini-head">Mini-jeux</h2><button class="hc-mini-row" data-action="minigames-open"><span class="hc-mini-ico" aria-hidden="true">🎰</span>'
+    + '<span class="hc-mini-txt"><strong>Casino de Fredo</strong><small>Poker · Blackjack · Roulette</small></span>'+homeIcon('arrow', 18)+'</button></section>';
   // --- pied de page ---
   // v64 : réglages du son, aussi à l'accueil
   // v67 : un seul bouton « Paramètres » (son, musique, aide, grand texte)
@@ -7100,7 +7312,9 @@ function renderInner(){
     document.documentElement.classList.toggle('is-home', screen==='entry'); // v38 : accueil « Nuit »
     document.documentElement.classList.toggle('in-casino', !!(gameDoc && typeof miniOn === 'function' && miniOn(gameDoc))); // 1.11.1 : la pastille de chat se range au-dessus des boutons
   }catch(e){}
-  var showDeck = (screen==='entry' && casinoVisible()) ? 'casino' : chosenDeck; // 1.11.1 : l'accueil reste Casino ; le paquet choisi s'applique en partie
+  // 1.20.0 : l'accueil suit la saison (sinon le paquet choisi) ; les mini-jeux gardent l'ambiance Casino ; en partie, le paquet choisi
+  var inMini = screen==='game' && !!gameDoc && miniOn(gameDoc);
+  var showDeck = (screen==='entry' && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
   if(showDeck !== deckTheme){ deckTheme = showDeck; applyDeckTheme(); }
   renderIntroLayer();
   if(fatalError){ app.innerHTML = renderFatalError(); return; }
@@ -7361,7 +7575,7 @@ function sfxOnGame(g){
   var t = audioCtx.currentTime + 0.03;
   ev.forEach(function(e){
     if(e.type==='deal'){ sfxDeal(t, e.n); }
-    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else { sfxKatana(t); } if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
+    else if(e.type==='ruff'){ if(deckTheme==='casino'){ sfxJackpot(t); t += 1.6; } else { sfxKatana(t); if(noelMusicOn()) sfxSleighBells(t + 0.35); } if(deckTheme==='hallo'){ if(!sfxSample('witch', t+0.3, 0.95)) sfxBell(t+0.35); t += 1.7; } else t += 0.45; }
     else if(e.type==='impact'){ sfxImpact(t); if(deckTheme==='hallo'){ sfxRoar(t+0.05); t += 1.3; } else t += 0.3; }
   });
 }
@@ -7443,7 +7657,7 @@ function horrorWind(t, dur, vol){ // souffle de vent qui monte et retombe
 var pianoMotif = null, pianoNextAmb = 0;
 var PIANO_BASS = [33, 33, 29, 28, 33, 31, 28, 33];
 var PIANO_MOTIFS = [[81, 80, 76, 72], [76, 75, 72, 71, 69], [88, 87, 84, 83], [69, 72, 71, 68], [84, 81, 80, 76, 75]];
-function musicBpm(){ return deckTheme==='hallo' ? ((screen==='game' && gameDoc) ? 54 : 46) : ((deckTheme==='casino' && casinoMusicIsGame() && CASINO_GAME_MUSIC === 'parrain') ? PARRAIN_BPM : CLUB_BPM); }
+function musicBpm(){ if(noelMusicOn()) return noelBpm(); return deckTheme==='hallo' ? ((screen==='game' && gameDoc) ? 54 : 46) : ((deckTheme==='casino' && casinoMusicIsGame() && CASINO_GAME_MUSIC === 'parrain') ? PARRAIN_BPM : CLUB_BPM); }
 function musicBeatPiano(t){
   var beat = 60/54, b = musicStep % 4, bar = Math.floor(musicStep/4);
   if(b===0){
@@ -7477,6 +7691,7 @@ function musicBeatHorror(t){
   musicStep++;
 }
 function musicBeat(t){
+  if(noelMusicOn()) return musicBeatNoel(t); // 1.20.0 : airs de Noël (20b-musique-noel.js)
   return musicBeatCasino(t); // 1.11.0 : jazz de club à la trompette pour tous les paquets sauf Halloween (la musique douce du café ne plaisait pas) ; voir 20a-sons-casino.js
   if(deckTheme==='hallo') return (screen==='game' && gameDoc) ? musicBeatPiano(t) : musicBeatHorror(t); // piano creepy en partie, orgue à l'accueil
   var beat = 60/MUSIC_BPM, b = musicStep % 4, bar = Math.floor(musicStep/4) % 4;
@@ -7496,7 +7711,7 @@ function musicTick(){
   while(musicNext < audioCtx.currentTime + 0.5){ musicBeat(musicNext); musicNext += 60/musicBpm(); }
 }
 function musicSync(){ // la musique tourne seulement pendant une partie en ligne, si elle est activée
-  var want = musicOn && audioReady() && ((screen==='game' && !!gameDoc) || ((deckTheme==='hallo' || deckTheme==='casino') && screen==='entry')); // thèmes Halloween et Casino noir : aussi à l'accueil
+  var want = musicOn && audioReady() && ((screen==='game' && !!gameDoc) || ((deckTheme==='hallo' || deckTheme==='casino' || deckTheme==='noel') && screen==='entry')); // thèmes Halloween et Casino noir : aussi à l'accueil
   if(want && !musicTimer){
     musicNext = audioCtx.currentTime + 0.1; musicStep = 0; musicProg = Math.floor(Math.random()*MUSIC_PROGS.length); pianoNextAmb = audioCtx.currentTime + 12;
     musicBus.gain.cancelScheduledValues(audioCtx.currentTime);
@@ -8109,6 +8324,88 @@ function sfxOnMini(g){ // appelé à chaque mise à jour d'une partie de poker /
     else if(e.type === 'win'){ sfxChipPile(t + (g.rl ? 4.4 : 0.1)); }
   });
 }
+/* ===================== 1.20.0 : musique et grelots de Noël (synthétisés, aucun fichier son) =====================
+   Airs traditionnels, tous dans le domaine public : Vive le vent / Jingle Bells (1857), We Wish You a Merry Christmas, Deck the Halls, Douce nuit (1818).
+   Boîte à musique, basse douce et grelots. Jouée avec le paquet Noël pendant la saison 'noel' ; en 'hiver', le jazz habituel revient (musicBeat). */
+// mélodie : [note MIDI, durée en temps] ; chords : une basse d'accord par mesure ; pickup : temps joués avant la première mesure
+var NOEL_G = [55,59,62], NOEL_C = [48,60,64], NOEL_D = [50,57,66], NOEL_A = [45,61,64], NOEL_EM = [52,59,67];
+var NOEL_SONGS = (function(){
+  var G = NOEL_G, C = NOEL_C, D = NOEL_D, A = NOEL_A, Em = NOEL_EM;
+  var jb = [[71,1],[71,1],[71,2],[71,1],[71,1],[71,2],[71,1],[74,1],[67,1.5],[69,0.5],[71,4],[72,1],[72,1],[72,1.5],[72,0.5],[72,1],[71,1],[71,1],[71,0.5],[71,0.5]];
+  var dh = [[74,1.5],[72,0.5],[71,1],[69,1],[67,1],[69,1],[71,1],[67,1]], dhEnd = [[69,0.5],[71,0.5],[72,0.5],[69,0.5],[71,1.5],[69,0.5],[67,1],[66,1],[67,2]], dhA = dh.concat(dhEnd);
+  return [
+    { id:'vive-le-vent', bpm:172, meter:4, pickup:0, chords:[G,G,G,G,C,G,A,D,G,G,G,G,C,G,D,G],
+      notes: jb.concat([[71,1],[69,1],[69,1],[71,1],[69,2],[74,2]], jb, [[74,1],[74,1],[72,1],[69,1],[67,4]]) },
+    { id:'we-wish-you', bpm:150, meter:3, pickup:1, chords:[G,C,A,D,G,Em,D,G,G,D,A,D,G,G,D,G],
+      notes: [[62,1],[67,1],[67,0.5],[69,0.5],[67,0.5],[66,0.5],[64,1],[64,1],[64,1],[69,1],[69,0.5],[71,0.5],[69,0.5],[67,0.5],[66,1],[62,1],[62,1],[71,1],[71,0.5],[72,0.5],[71,0.5],[69,0.5],[67,1],[64,1],[62,0.5],[62,0.5],[64,1],[69,1],[66,1],[67,2],
+        [62,1],[67,1],[67,1],[67,1],[66,2],[66,1],[67,1],[66,1],[64,1],[62,2],[69,1],[71,1],[69,1],[67,1],[74,1],[62,1],[62,0.5],[62,0.5],[64,1],[69,1],[66,1],[67,2]] },
+    { id:'deck-the-halls', bpm:144, meter:4, pickup:0, chords:[G,G,D,G,G,G,D,G,D,G,A,D,G,G,C,G],
+      notes: dhA.concat(dhA, [[69,1.5],[71,0.5],[72,1],[69,1],[71,1.5],[72,0.5],[74,1],[69,1],[71,0.5],[73,0.5],[74,1],[76,0.5],[78,0.5],[79,1],[78,1],[76,1],[74,2]], dh, [[76,0.5],[76,0.5],[76,0.5],[76,0.5],[74,1.5],[72,0.5],[71,1],[69,1],[67,2]]) },
+    { id:'douce-nuit', bpm:92, meter:3, pickup:0, chords:[G,G,G,G,D,D,G,G,C,C,G,G,C,C,G,G,D,D,G,G,G,D,G,G],
+      notes: [[74,1.5],[76,0.5],[74,1],[71,3],[74,1.5],[76,0.5],[74,1],[71,3],[81,2],[81,1],[78,3],[79,2],[79,1],[74,3],
+        [76,2],[76,1],[79,1.5],[78,0.5],[76,1],[74,1.5],[76,0.5],[74,1],[71,3],[76,2],[76,1],[79,1.5],[78,0.5],[76,1],[74,1.5],[76,0.5],[74,1],[71,3],
+        [81,2],[81,1],[84,1.5],[81,0.5],[78,1],[79,3],[83,3],[79,1],[74,1],[71,1],[74,1.5],[72,0.5],[69,1],[67,6]] }
+  ];
+})();
+var NOEL_REST = 4; // temps de silence entre deux airs
+var noelSong = 0, noelBeat = 0;
+function noelSongBeats(s){ return s.notes.reduce(function(sum, n){ return sum + n[1]; }, 0); }
+function noelMusicOn(){ return deckTheme==='noel' && SEASON==='noel'; }
+function noelBpm(){ return NOEL_SONGS[noelSong].bpm; }
+function noelMusicBox(t, m, vol){ // lamelle de boîte à musique : fondamentale et partiels brefs
+  [[1, 1, 1.5], [4, 0.22, 0.5], [9.8, 0.05, 0.16]].forEach(function(p){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = midiHz(m) * p[0];
+    sndEnv(g.gain, t, vol * p[1], 0.004, p[2]); sndChain([o, g, musicBus]); o.start(t); o.stop(t + p[2] + 0.05);
+  });
+}
+function noelJingle(t, vol, bus){ // un coup de grelots
+  var g = audioCtx.createGain(); sndEnv(g.gain, t, vol, 0.004, 0.13); sndChain([sndNoise(t, 0.16), sndFilter('bandpass', 8200, 3), g, bus]);
+  [5200, 6350, 7480].forEach(function(f){ var o = audioCtx.createOscillator(), og = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = f; sndEnv(og.gain, t, vol * 0.16, 0.003, 0.18); sndChain([o, og, bus]); o.start(t); o.stop(t + 0.25); });
+}
+function sfxSleighBells(t){ for(var i = 0; i < 3; i++) sleighBell(t + i * SLEIGH_TI_S, 0.09, sfxBus); } // quand on coupe
+function musicBeatNoel(t){ // appelé à chaque temps : joue les notes qui commencent dans ce temps
+  if(musicStep === 0){ noelSong = 0; noelBeat = 0; }
+  if(noelBeat >= noelSongBeats(NOEL_SONGS[noelSong]) + NOEL_REST){ noelSong = (noelSong + 1) % NOEL_SONGS.length; noelBeat = 0; }
+  var s = NOEL_SONGS[noelSong], beat = 60 / s.bpm, pos = 0, calm = s.id === 'douce-nuit';
+  s.notes.forEach(function(n){
+    if(pos >= noelBeat && pos < noelBeat + 1) noelMusicBox(t + (pos - noelBeat) * beat, n[0] + 12, 0.13);
+    pos += n[1];
+  });
+  var inBar = noelBeat - s.pickup, chord = inBar >= 0 ? s.chords[Math.floor(inBar / s.meter)] : null, b = inBar % s.meter;
+  if(chord){
+    if(b === 0) musicBass(t, chord[0], beat * (s.meter - 0.4), 0.2);
+    else if(calm || s.meter === 3 || b === 2) chord.slice(1).forEach(function(m){ noelMusicBox(t, m, 0.035); });
+    if(!calm) noelJingle(t, b === 0 ? 0.05 : 0.03, musicBus);
+  }
+  noelBeat++; musicStep++;
+}
+/* ---- clochettes du traîneau : « ti-ti-ti, ti-ti-ti » pendant sa traversée de l'accueil (de gauche à droite, plus fort au milieu) ---- */
+var SLEIGH_PASS_S = 13, SLEIGH_GROUP_S = 0.84, SLEIGH_TI_S = 0.19; // durée de la traversée (voir nlFly dans style.css), d'un « ti-ti-ti » avec son silence, et d'un « ti »
+var sleighTimer = null, sleighRings = 0;
+var SLEIGH_NOTE = 86; // ré aigu : dans la tonalité (sol) de tous les airs de Noël
+function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, un soupçon d'octave, attaque adoucie, aigus filtrés (pas de bruit ni de partiels métalliques)
+  var lp = sndFilter('lowpass', 2600, 0.5); lp.connect(bus);
+  [[1, 1, 0.34], [2, 0.12, 0.16]].forEach(function(p){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sine'; o.frequency.value = midiHz(SLEIGH_NOTE) * p[0];
+    sndEnv(g.gain, t, vol * p[1], 0.012, p[2]); sndChain([o, g, lp]); o.start(t); o.stop(t + p[2] + 0.05);
+  });
+}
+function sleighVolume(x){ return 0.01 + 0.06 * Math.sin(Math.PI * Math.max(0, Math.min(1, x))); } // x : avancement de la traversée, de 0 à 1
+function sleighPass(){
+  clearInterval(sleighTimer);
+  var began = Date.now();
+  sleighTimer = setInterval(function ring(){
+    var x = (Date.now() - began) / 1000 / SLEIGH_PASS_S;
+    if(x >= 1 || !document.getElementById('noel-fx')){ clearInterval(sleighTimer); return; }
+    if(x < 0.12 || screen !== 'entry' || !sfxOn || document.hidden || !audioReady()) return; // encore hors de l'écran, pas à l'accueil, ou son coupé
+    var out = sfxBus, t = audioCtx.currentTime + 0.03, ti = SLEIGH_TI_S;
+    if(musicTimer && noelMusicOn()){ t = Math.max(t, musicNext); ti = 30 / noelBpm(); } // calé sur le temps de la musique, en croches
+    if(audioCtx.createStereoPanner){ out = audioCtx.createStereoPanner(); out.pan.value = Math.max(-0.8, Math.min(0.8, x * 1.8 - 0.9)); out.connect(sfxBus); }
+    for(var i = 0; i < 3; i++) sleighBell(t + i * ti, sleighVolume(x), out);
+    sleighRings++;
+  }, SLEIGH_GROUP_S * 1000);
+}
+['animationstart', 'animationiteration'].forEach(function(n){ document.addEventListener(n, function(e){ if(e.animationName === 'nlFly') sleighPass(); }); });
 /* ===================== v41 : vérification croisée des scores =====================
    Sans serveur, n'importe quel appareil peut écrire dans la partie : un joueur doué pourrait modifier les scores.
    Chaque téléphone vérifie donc tout seul :
@@ -9237,11 +9534,13 @@ document.addEventListener('change', function(e){
    - (Le sondage « nom du paquet » a été retiré en 1.11.0 : la maison s'appelle « Le Casino de Fredo ». Les anciennes règles Firebase pollVotes restent inchangées.) */
 var NEWS = {
   // version = le vrai numéro du jeu (affiché dans les notes) ; tour = repère de la petite visite (gardé à '64' : les diapos ne rejouent pas pour ceux qui les ont vues)
-  version: APP_VERSION, tour: '1.17.1', title: '🎰 Du nouveau sur Rikiki !',
+  version: APP_VERSION, tour: '1.20.0', title: '❄️ Du nouveau sur Rikiki !',
   items: [
+    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux garder tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
+    '<!--casino--><strong>🎰 Une section « Mini-jeux »</strong> : le Casino de Fredo est maintenant en bas de l\'accueil, le Rikiki reste au centre.',
     '<!--casino--><strong>🃏 Des jetons à chaque partie de Rikiki</strong> : chaque partie de ligue en ligne que tu finis te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Plus de panique si tu as tout perdu : joue une partie de Rikiki et tu repars.',
     '<!--casino--><strong>⚖️ Poker : tout le monde part avec la même somme</strong> : à la table, chacun s\'assoit avec autant de jetons que le joueur qui en a le moins (les robots aussi). Le reste de tes jetons t\'attend de côté. Et chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus.',
-    '<!--casino--><strong>🎰 Le Casino de Fredo</strong> : Fredo a toujours aimé les jeux d\'argent. Un soir, il s\'est dit qu\'un casino au café, ce serait quand même sympa. Il a ouvert une table, puis deux, puis trois. Tu le trouves sur l\'accueil, dans « Mini casino ».',
+    '<!--casino--><strong>🎰 Le Casino de Fredo</strong> : Fredo a toujours aimé les jeux d\'argent. Un soir, il s\'est dit qu\'un casino au café, ce serait quand même sympa. Il a ouvert une table, puis deux, puis trois. Tu le trouves sur l\'accueil, dans « Mini-jeux ».',
     '<!--casino--><strong>🎟️ Tes jetons sont sauvegardés</strong> : ce que tu gagnes ou perds au casino est enregistré, et tu repars avec au prochain lancement (avec ton profil, sur tous tes appareils ; sans profil, sur ce téléphone). La toute première fois, tu pars avec tes points de ligue du mois dernier (750 si tu débutes). Chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus à ta première table. Le vrai moyen d\'en gagner, c\'est le Rikiki : chaque partie de ligue en ligne finie rapporte 100 jetons, 150 si tu finis 3e, 250 2e et 500 1er. On joue tant qu\'il reste des jetons, et l\'organisateur peut arrêter la partie quand il veut.',
     '<!--casino--><strong>🃏 Poker</strong> : Texas Hold\'em de 2 à 8 joueurs, avec des blindes qui montent au fil des mains, le tapis et les pots annexes. Tes cartes restent secrètes, et celui qui a le plus de jetons à la fin gagne.',
     '<!--casino--><strong>🂡 Blackjack</strong> : seul contre le croupier ou à plusieurs. Mise de 10 à 500, blackjack payé 3 pour 2, et tu peux doubler. De 5 à 20 manches.',
@@ -9287,13 +9586,18 @@ function newsCards(){ // trois cartes du nouveau jeu (Roi, Dame, Valet), sans pr
   var wall = cafeUri(casinoWall()), cs = [{ rank:'K', suit:'S' }, { rank:'Q', suit:'H' }, { rank:'J', suit:'D' }];
   return '<div class="news-casino">'+cs.map(function(c, i){ return '<figure class="tt-a"'+ttD(i*220)+'><span class="news-ccard"><i style="background-image:url(\''+wall+'\')"></i><i style="background-image:url(\''+casinoArt(c)+'\')"></i></span></figure>'; }).join('')+'</div>';
 }
+function newsWinterCards(){ // Roi, Dame, Valet du paquet d'hiver
+  var wall = cafeUri(noelWall());
+  return '<div class="news-casino">'+[{ rank:'K', suit:'H' }, { rank:'Q', suit:'S' }, { rank:'J', suit:'C' }].map(function(c, i){ return '<figure class="tt-a"'+ttD(i*220)+'><span class="news-ccard"><i style="background-image:url(\''+wall+'\')"></i><i style="background-image:url(\''+noelArt(c)+'\')"></i></span></figure>'; }).join('')+'</div>';
+}
 function newsChips(){ return '<div class="news-chips tt-a" aria-hidden="true">'+['H','C','D','S'].map(function(su){ return '<span>'+casinoSymInline(su)+'</span>'; }).join('')+'</div>'; }
 var NEWS_SLIDES = [
-  { casino:true, fresh:true, t:'Des jetons à chaque partie de Rikiki 🃏', d:'Tu as tout perdu au casino ? Joue une partie de Rikiki : chaque partie de ligue en ligne finie te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Au poker, tout le monde s\'assoit aussi avec la même somme.',
+  { fresh:true, t:(SEASON==='noel' ? 'Rikiki fête Noël 🎄' : 'Rikiki en habits d\'hiver ❄️'), d:'Il neige sur l\'accueil et sur les cartes : Albert, Monique et Fredo ont sorti les bonnets'+(SEASON==='noel' ? ', et la musique est de saison' : '')+'. Tu préfères tes anciennes cartes ? Tu les retrouves dans ⚙️ Paramètres, rubrique « Tes cartes ». Le casino, lui, est maintenant en bas de l\'accueil, dans « Mini-jeux ».', s:newsWinterCards },
+  { casino:true, t:'Des jetons à chaque partie de Rikiki 🃏', d:'Tu as tout perdu au casino ? Joue une partie de Rikiki : chaque partie de ligue en ligne finie te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Au poker, tout le monde s\'assoit aussi avec la même somme.',
     s:function(){ return '<div class="tt-results">'+[['Partie finie', '+100'], ['3e / 2e', '+150 / +250'], ['1er', '+500']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="tt-ok">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
   { casino:true, t:'Le Casino de Fredo 🎰', d:'Fredo a toujours adoré les jeux d\'argent. Un soir, au café, il s\'est dit : « Et si j\'ouvrais un casino ? » Eh bien voilà, c\'est fait !',
     s:function(){ return '<div class="news-sign tt-a" data-noi18n>Casino de Fredo</div><div class="news-chips tt-a"'+ttD(500)+' aria-hidden="true">'+['H','C','D','S'].map(function(su){ return '<span>'+casinoSymInline(su)+'</span>'; }).join('')+'</div>'; } },
-  { casino:true, t:'Trois jeux à la table', d:'Seul, entre amis ou avec des robots. On joue tant qu\'il reste des jetons. Tu choisis ton jeu dans « Mini casino », sur l\'accueil.',
+  { casino:true, t:'Trois jeux à la table', d:'Seul, entre amis ou avec des robots. On joue tant qu\'il reste des jetons. Tu choisis ton jeu dans « Mini-jeux », en bas de l\'accueil.',
     s:function(){ return '<div class="tt-results">'+[['♠ Poker', 'Texas Hold\'em'], ['🃏 Blackjack', 'contre le croupier'], ['🎡 Roulette', 'rouge, noir, numéros…']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="muted">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
   { casino:true, t:'Tes jetons sont sauvegardés 🎟️', d:'Ce que tu gagnes ou perds au casino est enregistré : tu repars avec au prochain lancement (avec ton profil, sur tous tes appareils). La première fois, tu pars avec tes points de ligue du mois dernier (750 si tu débutes). Bonus quotidien : 250 jetons chaque jour où tu te connectes avec ton profil. Chaque partie de ligue au Rikiki rapporte 100 jetons, 150 3e, 250 2e, 500 1er.',
     s:function(){ return '<div class="tt-results">'+[['Ta première fois', '750'], ['Tu gagnes 200', '950'], ['Tu repars avec', '950']].map(function(r, i){ return '<div class="tt-res tt-a"'+ttD(i*320)+'><span>'+r[0]+'</span><span class="tt-ok">'+r[1]+'</span></div>'; }).join('')+'</div>'; } },
@@ -9341,7 +9645,7 @@ function pollClose(){
 // bannière de l'accueil : ouvre le vote (tout le monde) ; une fois terminé, seul l'organisateur garde un accès aux résultats
 function renderPollBanner(){ // bannière « Il y a du nouveau ! » de l'accueil : ouvre la visite des nouveautés
   if(!(usingFirebase || usingMock)) return '';
-  return '<button class="poll-banner" data-action="poll-open"><span class="poll-ico">🎰</span><span><strong>Il y a du nouveau !</strong><small>'+(casinoVisible() ? 'Le Casino de Fredo, ligue mensuelle, mode frauduleux…' : 'Ligue mensuelle, mode frauduleux…')+'</small></span></button>';
+  return '<button class="poll-banner" data-action="poll-open"><span class="poll-ico">❄️</span><span><strong>Il y a du nouveau !</strong><small>'+'Décor d\'hiver, nouvelles cartes, mini-jeux…'+'</small></span></button>';
 }
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action]') : null; if(!el) return;
