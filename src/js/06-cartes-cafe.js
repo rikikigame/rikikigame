@@ -200,13 +200,18 @@ function applyDeckTheme(){
 applyDeckTheme();
 function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
-  var peek = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}].map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + '<div class="card back peek"></div>';
+  var shown = deckTheme, sel = (screen==='entry' && SEASON) ? chosenDeck : deckTheme; // 1.21.1 : à l'accueil de saison, on coche et on montre le paquet CHOISI, pas le décor
+  var list = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}];
+  if(sel !== 'hallo') list.push({suit:'H',rank:'A'}); // 1.21.1 : l'as de JM Depauw
+  deckTheme = sel;
+  var peek = list.map(function(c){ return cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' }); }).join('') + (sel === shown ? '<div class="card back peek"></div>' : '');
+  deckTheme = shown;
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
-    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(deckTheme==='casino')+'"'+(deckTheme==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
-    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(deckTheme==='noel')+'"'+(deckTheme==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
-    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(deckTheme==='cafe')+'"'+(deckTheme==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
-    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(deckTheme==='hallo')+'"'+(deckTheme==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
-    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(deckTheme==='classic')+'"'+(deckTheme==='classic'?' class="on"':'')+'>Classique</button></span>'
+    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(sel==='casino')+'"'+(sel==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
+    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(sel==='noel')+'"'+(sel==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
+    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(sel==='cafe')+'"'+(sel==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
+    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(sel==='hallo')+'"'+(sel==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
+    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(sel==='classic')+'"'+(sel==='classic'?' class="on"':'')+'>Classique</button></span>'
     + '<span class="deck-peek" aria-hidden="true">'+peek+'</span></div>';
 }
 document.addEventListener('click', function(e){

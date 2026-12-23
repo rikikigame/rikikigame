@@ -127,7 +127,7 @@ function renderInner(){
   }catch(e){}
   // 1.20.0 : l'accueil suit la saison (sinon le paquet choisi) ; les mini-jeux gardent l'ambiance Casino ; en partie, le paquet choisi
   var inMini = screen==='game' && !!gameDoc && miniOn(gameDoc);
-  var showDeck = (screen==='entry' && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
+  var showDeck = ((screen==='entry' || screen==='loading' || screen==='no-identity') && SEASON) ? 'noel' : ((inMini && chosenDeck==='noel') ? 'casino' : chosenDeck);
   if(showDeck !== deckTheme){ deckTheme = showDeck; applyDeckTheme(); }
   renderIntroLayer();
   if(fatalError){ app.innerHTML = renderFatalError(); return; }
