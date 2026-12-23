@@ -1798,7 +1798,7 @@ var prefillCode = '';
 //   MINEUR   = nouvelle fonction qui ne casse rien
 //   CORRECTIF= correction de bug
 // Les anciens numéros entiers (v1 à v79) valent 0.N.0 : toute version 1.x.x est donc « plus récente ».
-var APP_VERSION = '1.22.0';
+var APP_VERSION = '1.22.1';
 // 1.11.0 : le Mini casino (Casino de Fredo) est d'abord CACHÉ : il n'apparaît qu'avec le lien secret rikikigame.com/#casino (mémorisé sur l'appareil ; #casino-off le recache).
 // Pour le montrer à tout le monde : passer CASINO_PUBLIC à true et republier. Un ami peut rejoindre une partie de casino avec le code sans le lien secret.
 var CASINO_PUBLIC = true; // 1.12.0 : le casino est ouvert à tout le monde (mettre false pour le recacher : lien secret #casino)
@@ -3036,9 +3036,12 @@ function cafeBack(){
 // 1.8.0 : Halloween n'est le paquet PAR DÉFAUT que jusqu'au 31 octobre 2026 (heure de Bruxelles, soit avant le 1er novembre 00 h 00 UTC+1) ; ensuite c'est Café Jacquet.
 // Un choix déjà fait sur l'appareil (« hallo », « cafe » ou « classic ») est toujours gardé : Halloween reste disponible dans « Tes cartes ».
 var HALLO_DEFAULT_UNTIL = Date.UTC(2026, 9, 31, 23, 0, 0); // 1er nov. 2026, 00 h 00 à Bruxelles (UTC+1)
+var HALLO_SHOWN = new Date(Date.now() + 3600000).getUTCMonth() === 9; // 1.22.1 : le paquet Halloween n'est proposé qu'en octobre
+var NOEL_KEY = SEASON==='noel' ? String(new Date(Date.now() - 10*86400000).getUTCFullYear()) : ''; // 1.22.1 : chaque Noël commence avec le paquet de Noël ; seul un choix fait pendant ce Noël-là compte (le choix d'avant est gardé et revient le 7 janvier)
 var deckTheme = SEASON ? 'noel' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.20.0 : paquet de saison par défaut, sinon Café Jacquet (le paquet Casino est réservé aux mini-jeux, sauf choix du joueur)
-try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
+try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(NOEL_KEY && localStorage.getItem('rikiki_deck_noel')!==NOEL_KEY) storedDeck = null; if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || (storedDeck==='hallo' && HALLO_SHOWN) || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
 var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil suit la saison et les mini-jeux gardent le Casino (voir renderInner)
+if(SEASON) deckTheme = 'noel'; // 1.22.1 : au démarrage, décor de saison tout de suite (la connexion peut durer plusieurs secondes avant le premier affichage) ; le paquet choisi revient en partie
 var CAFE_IMG = {};
 // symbole d'une couleur : texte (♠ ♥ ♦ ♣) ou, en thème Halloween, petit dessin (cœur brisé, tombe, fourche, chauve-souris)
 function suitGlyph(suit){ return deckTheme==='hallo' ? halloSymInline(suit) : (deckTheme==='casino' ? casinoSymInline(suit) : SUIT_SYMBOL[suit]); } // 1.11.0 : jetons de casino
@@ -3074,7 +3077,7 @@ function applyDeckTheme(){
   }
 }
 applyDeckTheme();
-function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
+function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); if(NOEL_KEY) localStorage.setItem('rikiki_deck_noel', NOEL_KEY); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
   var shown = deckTheme, sel = (screen==='entry' && SEASON) ? chosenDeck : deckTheme; // 1.21.1 : à l'accueil de saison, on coche et on montre le paquet CHOISI, pas le décor
   var list = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}];
@@ -3083,13 +3086,14 @@ function renderDeckChoice(){
   var peek = list.map(function(c){ return '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : '+esc(rankName(c.rank))+' de '+SUIT_NAME[c.suit]+'">'+cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' })+'</button>'; }).join('')
     + (sel === shown ? '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : le dos des cartes"><div class="card back peek"></div></button>' : '');
   deckTheme = shown;
+  // 1.22.1 : Noël en premier, puis le casino ; Halloween seulement en octobre
+  var decks = [];
+  if(!(gameDoc && miniOn(gameDoc))) decks.push(['noel', SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël']); // au casino, l'ambiance Casino remplace ce paquet
+  if(casinoVisible()) decks.push(['casino', '🎰 Casino de Fredo']);
+  decks.push(['cafe', 'Café Jacquet'], ['classic', 'Classique']); if(HALLO_SHOWN) decks.push(['hallo', '🎃 Halloween']);
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
-    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(sel==='casino')+'"'+(sel==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
-    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(sel==='noel')+'"'+(sel==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
-    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(sel==='cafe')+'"'+(sel==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
-    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(sel==='hallo')+'"'+(sel==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
-    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(sel==='classic')+'"'+(sel==='classic'?' class="on"':'')+'>Classique</button></span>'
-    + '<span class="deck-peek">'+peek+'</span><small class="peek-hint">Touche une carte pour la voir en grand</small></div>';
+    + decks.map(function(d){ var on = sel===d[0]; return '<button data-action="deck-set" data-deck="'+d[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+d[1]+'</button>'; }).join('')
+    + '</span><span class="deck-peek">'+peek+'</span><small class="peek-hint">Touche une carte pour la voir en grand</small></div>';
 }
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action="deck-set"]') : null; if(!el) return;
@@ -8479,9 +8483,8 @@ function musicBeatNoel(t){ // appelé à chaque temps : joue les notes qui comme
   }
   noelBeat++; musicStep++;
 }
-/* ---- clochettes du traîneau : « ti-ti-ti, ti-ti-ti » pendant sa traversée de l'accueil (de gauche à droite, plus fort au milieu) ---- */
-var SLEIGH_PASS_S = 13, SLEIGH_GROUP_S = 0.84, SLEIGH_TI_S = 0.19; // durée de la traversée (voir nlFly dans style.css), d'un « ti-ti-ti » avec son silence, et d'un « ti »
-var sleighTimer = null, sleighRings = 0;
+/* ---- clochettes « ti-ti-ti » quand on coupe ---- */
+var SLEIGH_TI_S = 0.19;
 var SLEIGH_NOTE = 86; // ré aigu : dans la tonalité (sol) de tous les airs de Noël
 function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, un soupçon d'octave, attaque adoucie, aigus filtrés (pas de bruit ni de partiels métalliques)
   var lp = sndFilter('lowpass', 2600, 0.5); lp.connect(bus);
@@ -8490,22 +8493,46 @@ function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, u
     sndEnv(g.gain, t, vol * p[1], 0.012, p[2]); sndChain([o, g, lp]); o.start(t); o.stop(t + p[2] + 0.05);
   });
 }
-function sleighVolume(x){ return 0.01 + 0.06 * Math.sin(Math.PI * Math.max(0, Math.min(1, x))); } // x : avancement de la traversée, de 0 à 1
-function sleighPass(){
-  clearInterval(sleighTimer);
-  var began = Date.now();
-  sleighTimer = setInterval(function ring(){
-    var x = (Date.now() - began) / 1000 / SLEIGH_PASS_S;
-    if(x >= 1 || !document.getElementById('noel-fx')){ clearInterval(sleighTimer); return; }
-    if(x < 0.12 || screen !== 'entry' || !sfxOn || document.hidden || !audioReady()) return; // encore hors de l'écran, pas à l'accueil, ou son coupé
-    var out = sfxBus, t = audioCtx.currentTime + 0.03, ti = SLEIGH_TI_S;
-    if(musicTimer && noelMusicOn()){ t = Math.max(t, musicNext); ti = 30 / noelBpm(); } // calé sur le temps de la musique, en croches
-    if(audioCtx.createStereoPanner){ out = audioCtx.createStereoPanner(); out.pan.value = Math.max(-0.8, Math.min(0.8, x * 1.8 - 0.9)); out.connect(sfxBus); }
-    for(var i = 0; i < 3; i++) sleighBell(t + i * ti, sleighVolume(x), out);
-    sleighRings++;
-  }, SLEIGH_GROUP_S * 1000);
+/* ---- 1.22.1 : grelots des rennes pendant la traversée du traîneau (au trot, de gauche à droite, plus forts au milieu) ----
+   Chaque pas est une poignée de petits grains aigus, calculés une seule fois (4 variantes) puis rejoués : léger pour les téléphones. */
+var SLEIGH_PASS_S = 13; // durée de la traversée (voir nlFly dans style.css)
+var reinTimer = null, reinSteps = null, reinCount = 0;
+function reinBuffers(){
+  if(reinSteps && reinSteps.rate === audioCtx.sampleRate) return reinSteps;
+  var rate = audioCtx.sampleRate, n = Math.floor(rate * 0.4); reinSteps = []; reinSteps.rate = rate;
+  for(var v = 0; v < 4; v++){
+    var buf = audioCtx.createBuffer(1, n, rate), d = buf.getChannelData(0), peak = 0, i, k;
+    for(k = 0; k < 16; k++){
+      var start = Math.floor(Math.random() * 0.055 * rate), f = 2900 + Math.random() * 2300, vol = 0.4 + Math.random() * 0.6, dec = 0.03 + Math.random() * 0.035, ph = Math.random() * 6.28;
+      for(i = 0; start + i < n; i++){ var x = i / rate; d[start + i] += vol * Math.min(1, x / 0.004) * Math.exp(-x / dec) * (Math.sin(6.2832 * f * x + ph) + 0.04 * Math.sin(12.5664 * f * x)); }
+    }
+    for(i = 0; i < n; i++) peak = Math.max(peak, Math.abs(d[i]));
+    for(i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / (rate * 0.03)) / peak; // même niveau pour chaque variante, fin sans clic
+    reinSteps.push(buf);
+  }
+  return reinSteps;
 }
-['animationstart', 'animationiteration'].forEach(function(n){ document.addEventListener(n, function(e){ if(e.animationName === 'nlFly') sleighPass(); }); });
+function reinVolume(x){ return 0.025 + 0.075 * Math.sin(Math.PI * Math.max(0, Math.min(1, x))); } // x : avancement de la traversée, de 0 à 1
+function reinStep(t, x, n, bus){ // un pas du trot ; un sur deux est plus léger
+  var src = audioCtx.createBufferSource(), g = audioCtx.createGain(), nodes = [src, g], b = reinBuffers();
+  src.buffer = b[Math.floor(Math.random() * b.length)]; g.gain.value = reinVolume(x) * (n % 2 ? 0.5 : 1);
+  if(audioCtx.createStereoPanner){ var p = audioCtx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, x * 1.6 - 0.8)); nodes.push(p); }
+  nodes.push(bus); sndChain(nodes); src.start(t); reinCount++;
+}
+function reinPass(){
+  clearInterval(reinTimer);
+  var began = Date.now(), next = 0, n = 0;
+  reinTimer = setInterval(function(){
+    var x = (Date.now() - began) / 1000 / SLEIGH_PASS_S;
+    if(x >= 1 || !document.getElementById('noel-fx')){ clearInterval(reinTimer); return; }
+    if(x < 0.1 || screen !== 'entry' || !sfxOn || document.hidden || !audioReady()){ next = 0; return; } // encore hors de l'écran, pas à l'accueil, ou bruitages coupés
+    var now = audioCtx.currentTime, synced = musicTimer && noelMusicOn(), step = synced ? 30 / noelBpm() : 0.23;
+    while(step > 0.34) step /= 2;
+    if(next < now) next = synced ? Math.max(now + 0.03, musicNext) : now + 0.03; // calé sur le temps de la musique
+    while(next < now + 0.5){ reinStep(next, x + (next - now) / SLEIGH_PASS_S, n++, sfxBus); next += step; }
+  }, 200);
+}
+['animationstart', 'animationiteration'].forEach(function(n){ document.addEventListener(n, function(e){ if(e.animationName === 'nlFly') reinPass(); }); });
 /* ===================== v41 : vérification croisée des scores =====================
    Sans serveur, n'importe quel appareil peut écrire dans la partie : un joueur doué pourrait modifier les scores.
    Chaque téléphone vérifie donc tout seul :
@@ -9636,7 +9663,7 @@ var NEWS = {
   // version = le vrai numéro du jeu (affiché dans les notes) ; tour = repère de la petite visite (gardé à '64' : les diapos ne rejouent pas pour ceux qui les ont vues)
   version: APP_VERSION, tour: '1.20.0', title: '❄️ Du nouveau sur Rikiki !',
   items: [
-    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux garder tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
+    '<strong>❄️ Rikiki en habits d\'hiver</strong> : neige, sapins et cartes de Noël (Albert en père Noël, Fredo en lutin) jusqu\'au 6 janvier, puis décor d\'hiver jusqu\'à fin février. Tu peux reprendre tes cartes habituelles dans ⚙️ Paramètres, rubrique « Tes cartes ».',
     '<!--casino--><strong>🎰 Une section « Mini-jeux »</strong> : le Casino de Fredo est maintenant en bas de l\'accueil, le Rikiki reste au centre.',
     '<!--casino--><strong>🃏 Des jetons à chaque partie de Rikiki</strong> : chaque partie de ligue en ligne que tu finis te rapporte 100 jetons : 500 si tu finis 1er, 250 2e, 150 3e. Tu les reçois à ta prochaine entrée au casino. Plus de panique si tu as tout perdu : joue une partie de Rikiki et tu repars.',
     '<!--casino--><strong>⚖️ Poker : tout le monde part avec la même somme</strong> : à la table, chacun s\'assoit avec autant de jetons que le joueur qui en a le moins (les robots aussi). Le reste de tes jetons t\'attend de côté. Et chaque jour où tu te connectes avec ton profil, tu reçois 250 jetons de bonus.',
@@ -10559,7 +10586,7 @@ var VISITE_STEPS = [
   { sel:'.hc-tile[data-action="league-openscreen"]', t:'La <b>ligue</b>',   d:'Le classement de la saison, la couronne 👑 du premier, les récompenses et le tournoi du dimanche.' },
   { sel:'.home-friends',                  t:'Tes <b>amis</b>',              d:'Avec un profil, tu ajoutes des amis, tu les vois en ligne et tu les invites en un clic.' },
   { sel:'.hc-tile[data-action="tuto-open"]', t:'Les <b>règles</b>',         d:'Un tuto animé d\'une minute pour apprendre à jouer au Rikiki.' },
-  { sel:'.hc-snd',                        t:'Les <b>réglages</b>',          d:'Dans ⚙️ Paramètres : tes cartes (3 paquets), les cartes plus grandes, la vue table, les bruitages, la musique, les conseils, le jeu automatique… et « Signaler un bug » si quelque chose ne va pas.' },
+  { sel:'.hc-snd',                        t:'Les <b>réglages</b>',          d:'Dans ⚙️ Paramètres : tes cartes, les cartes plus grandes, la vue table, les bruitages, la musique, les conseils, le jeu automatique… et « Signaler un bug » si quelque chose ne va pas.' },
   { sel:'.hc-lang',                       t:'<b>FR</b> / <b>EN</b>',        d:'Change la langue du jeu ici.' },
   { sel:null,                             t:'<b>Pendant</b> une partie',    d:'Le bouton ❓ en haut te dit quoi faire à ce moment-là. « Scores » montre les points, « Règles » rouvre l\'aide, 💬 ouvre le chat. Le jeu te donne aussi de petits conseils, une seule fois chacun.' }
 ];

@@ -53,9 +53,8 @@ function musicBeatNoel(t){ // appelé à chaque temps : joue les notes qui comme
   }
   noelBeat++; musicStep++;
 }
-/* ---- clochettes du traîneau : « ti-ti-ti, ti-ti-ti » pendant sa traversée de l'accueil (de gauche à droite, plus fort au milieu) ---- */
-var SLEIGH_PASS_S = 13, SLEIGH_GROUP_S = 0.84, SLEIGH_TI_S = 0.19; // durée de la traversée (voir nlFly dans style.css), d'un « ti-ti-ti » avec son silence, et d'un « ti »
-var sleighTimer = null, sleighRings = 0;
+/* ---- clochettes « ti-ti-ti » quand on coupe ---- */
+var SLEIGH_TI_S = 0.19;
 var SLEIGH_NOTE = 86; // ré aigu : dans la tonalité (sol) de tous les airs de Noël
 function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, un soupçon d'octave, attaque adoucie, aigus filtrés (pas de bruit ni de partiels métalliques)
   var lp = sndFilter('lowpass', 2600, 0.5); lp.connect(bus);
@@ -64,19 +63,43 @@ function sleighBell(t, vol, bus){ // clochette ronde et douce : une note pure, u
     sndEnv(g.gain, t, vol * p[1], 0.012, p[2]); sndChain([o, g, lp]); o.start(t); o.stop(t + p[2] + 0.05);
   });
 }
-function sleighVolume(x){ return 0.01 + 0.06 * Math.sin(Math.PI * Math.max(0, Math.min(1, x))); } // x : avancement de la traversée, de 0 à 1
-function sleighPass(){
-  clearInterval(sleighTimer);
-  var began = Date.now();
-  sleighTimer = setInterval(function ring(){
-    var x = (Date.now() - began) / 1000 / SLEIGH_PASS_S;
-    if(x >= 1 || !document.getElementById('noel-fx')){ clearInterval(sleighTimer); return; }
-    if(x < 0.12 || screen !== 'entry' || !sfxOn || document.hidden || !audioReady()) return; // encore hors de l'écran, pas à l'accueil, ou son coupé
-    var out = sfxBus, t = audioCtx.currentTime + 0.03, ti = SLEIGH_TI_S;
-    if(musicTimer && noelMusicOn()){ t = Math.max(t, musicNext); ti = 30 / noelBpm(); } // calé sur le temps de la musique, en croches
-    if(audioCtx.createStereoPanner){ out = audioCtx.createStereoPanner(); out.pan.value = Math.max(-0.8, Math.min(0.8, x * 1.8 - 0.9)); out.connect(sfxBus); }
-    for(var i = 0; i < 3; i++) sleighBell(t + i * ti, sleighVolume(x), out);
-    sleighRings++;
-  }, SLEIGH_GROUP_S * 1000);
+/* ---- 1.22.1 : grelots des rennes pendant la traversée du traîneau (au trot, de gauche à droite, plus forts au milieu) ----
+   Chaque pas est une poignée de petits grains aigus, calculés une seule fois (4 variantes) puis rejoués : léger pour les téléphones. */
+var SLEIGH_PASS_S = 13; // durée de la traversée (voir nlFly dans style.css)
+var reinTimer = null, reinSteps = null, reinCount = 0;
+function reinBuffers(){
+  if(reinSteps && reinSteps.rate === audioCtx.sampleRate) return reinSteps;
+  var rate = audioCtx.sampleRate, n = Math.floor(rate * 0.4); reinSteps = []; reinSteps.rate = rate;
+  for(var v = 0; v < 4; v++){
+    var buf = audioCtx.createBuffer(1, n, rate), d = buf.getChannelData(0), peak = 0, i, k;
+    for(k = 0; k < 16; k++){
+      var start = Math.floor(Math.random() * 0.055 * rate), f = 2900 + Math.random() * 2300, vol = 0.4 + Math.random() * 0.6, dec = 0.03 + Math.random() * 0.035, ph = Math.random() * 6.28;
+      for(i = 0; start + i < n; i++){ var x = i / rate; d[start + i] += vol * Math.min(1, x / 0.004) * Math.exp(-x / dec) * (Math.sin(6.2832 * f * x + ph) + 0.04 * Math.sin(12.5664 * f * x)); }
+    }
+    for(i = 0; i < n; i++) peak = Math.max(peak, Math.abs(d[i]));
+    for(i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / (rate * 0.03)) / peak; // même niveau pour chaque variante, fin sans clic
+    reinSteps.push(buf);
+  }
+  return reinSteps;
 }
-['animationstart', 'animationiteration'].forEach(function(n){ document.addEventListener(n, function(e){ if(e.animationName === 'nlFly') sleighPass(); }); });
+function reinVolume(x){ return 0.025 + 0.075 * Math.sin(Math.PI * Math.max(0, Math.min(1, x))); } // x : avancement de la traversée, de 0 à 1
+function reinStep(t, x, n, bus){ // un pas du trot ; un sur deux est plus léger
+  var src = audioCtx.createBufferSource(), g = audioCtx.createGain(), nodes = [src, g], b = reinBuffers();
+  src.buffer = b[Math.floor(Math.random() * b.length)]; g.gain.value = reinVolume(x) * (n % 2 ? 0.5 : 1);
+  if(audioCtx.createStereoPanner){ var p = audioCtx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, x * 1.6 - 0.8)); nodes.push(p); }
+  nodes.push(bus); sndChain(nodes); src.start(t); reinCount++;
+}
+function reinPass(){
+  clearInterval(reinTimer);
+  var began = Date.now(), next = 0, n = 0;
+  reinTimer = setInterval(function(){
+    var x = (Date.now() - began) / 1000 / SLEIGH_PASS_S;
+    if(x >= 1 || !document.getElementById('noel-fx')){ clearInterval(reinTimer); return; }
+    if(x < 0.1 || screen !== 'entry' || !sfxOn || document.hidden || !audioReady()){ next = 0; return; } // encore hors de l'écran, pas à l'accueil, ou bruitages coupés
+    var now = audioCtx.currentTime, synced = musicTimer && noelMusicOn(), step = synced ? 30 / noelBpm() : 0.23;
+    while(step > 0.34) step /= 2;
+    if(next < now) next = synced ? Math.max(now + 0.03, musicNext) : now + 0.03; // calé sur le temps de la musique
+    while(next < now + 0.5){ reinStep(next, x + (next - now) / SLEIGH_PASS_S, n++, sfxBus); next += step; }
+  }, 200);
+}
+['animationstart', 'animationiteration'].forEach(function(n){ document.addEventListener(n, function(e){ if(e.animationName === 'nlFly') reinPass(); }); });

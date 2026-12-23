@@ -20,7 +20,7 @@ var VISITE_STEPS = [
   { sel:'.hc-tile[data-action="league-openscreen"]', t:'La <b>ligue</b>',   d:'Le classement de la saison, la couronne 👑 du premier, les récompenses et le tournoi du dimanche.' },
   { sel:'.home-friends',                  t:'Tes <b>amis</b>',              d:'Avec un profil, tu ajoutes des amis, tu les vois en ligne et tu les invites en un clic.' },
   { sel:'.hc-tile[data-action="tuto-open"]', t:'Les <b>règles</b>',         d:'Un tuto animé d\'une minute pour apprendre à jouer au Rikiki.' },
-  { sel:'.hc-snd',                        t:'Les <b>réglages</b>',          d:'Dans ⚙️ Paramètres : tes cartes (3 paquets), les cartes plus grandes, la vue table, les bruitages, la musique, les conseils, le jeu automatique… et « Signaler un bug » si quelque chose ne va pas.' },
+  { sel:'.hc-snd',                        t:'Les <b>réglages</b>',          d:'Dans ⚙️ Paramètres : tes cartes, les cartes plus grandes, la vue table, les bruitages, la musique, les conseils, le jeu automatique… et « Signaler un bug » si quelque chose ne va pas.' },
   { sel:'.hc-lang',                       t:'<b>FR</b> / <b>EN</b>',        d:'Change la langue du jeu ici.' },
   { sel:null,                             t:'<b>Pendant</b> une partie',    d:'Le bouton ❓ en haut te dit quoi faire à ce moment-là. « Scores » montre les points, « Règles » rouvre l\'aide, 💬 ouvre le chat. Le jeu te donne aussi de petits conseils, une seule fois chacun.' }
 ];

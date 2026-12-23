@@ -160,9 +160,12 @@ function cafeBack(){
 // 1.8.0 : Halloween n'est le paquet PAR DÉFAUT que jusqu'au 31 octobre 2026 (heure de Bruxelles, soit avant le 1er novembre 00 h 00 UTC+1) ; ensuite c'est Café Jacquet.
 // Un choix déjà fait sur l'appareil (« hallo », « cafe » ou « classic ») est toujours gardé : Halloween reste disponible dans « Tes cartes ».
 var HALLO_DEFAULT_UNTIL = Date.UTC(2026, 9, 31, 23, 0, 0); // 1er nov. 2026, 00 h 00 à Bruxelles (UTC+1)
+var HALLO_SHOWN = new Date(Date.now() + 3600000).getUTCMonth() === 9; // 1.22.1 : le paquet Halloween n'est proposé qu'en octobre
+var NOEL_KEY = SEASON==='noel' ? String(new Date(Date.now() - 10*86400000).getUTCFullYear()) : ''; // 1.22.1 : chaque Noël commence avec le paquet de Noël ; seul un choix fait pendant ce Noël-là compte (le choix d'avant est gardé et revient le 7 janvier)
 var deckTheme = SEASON ? 'noel' : ((Date.now() < HALLO_DEFAULT_UNTIL) ? 'hallo' : 'cafe'); // 1.20.0 : paquet de saison par défaut, sinon Café Jacquet (le paquet Casino est réservé aux mini-jeux, sauf choix du joueur)
-try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || storedDeck==='hallo' || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
+try{ var storedDeck = localStorage.getItem('rikiki_deck'); if(NOEL_KEY && localStorage.getItem('rikiki_deck_noel')!==NOEL_KEY) storedDeck = null; if(storedDeck==='noel' || storedDeck==='classic' || storedDeck==='cafe' || (storedDeck==='hallo' && HALLO_SHOWN) || (storedDeck==='casino' && casinoVisible())) deckTheme = storedDeck; }catch(e){}
 var chosenDeck = deckTheme; // le paquet CHOISI pour jouer ; l'accueil suit la saison et les mini-jeux gardent le Casino (voir renderInner)
+if(SEASON) deckTheme = 'noel'; // 1.22.1 : au démarrage, décor de saison tout de suite (la connexion peut durer plusieurs secondes avant le premier affichage) ; le paquet choisi revient en partie
 var CAFE_IMG = {};
 // symbole d'une couleur : texte (♠ ♥ ♦ ♣) ou, en thème Halloween, petit dessin (cœur brisé, tombe, fourche, chauve-souris)
 function suitGlyph(suit){ return deckTheme==='hallo' ? halloSymInline(suit) : (deckTheme==='casino' ? casinoSymInline(suit) : SUIT_SYMBOL[suit]); } // 1.11.0 : jetons de casino
@@ -198,7 +201,7 @@ function applyDeckTheme(){
   }
 }
 applyDeckTheme();
-function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); }catch(e){} applyDeckTheme(); render(); }
+function setDeckTheme(t){ deckTheme = (t==='classic' || t==='hallo' || t==='noel' || (t==='casino' && casinoVisible())) ? t : 'cafe'; chosenDeck = deckTheme; try{ localStorage.setItem('rikiki_deck', deckTheme); if(NOEL_KEY) localStorage.setItem('rikiki_deck_noel', NOEL_KEY); }catch(e){} applyDeckTheme(); render(); }
 function renderDeckChoice(){
   var shown = deckTheme, sel = (screen==='entry' && SEASON) ? chosenDeck : deckTheme; // 1.21.1 : à l'accueil de saison, on coche et on montre le paquet CHOISI, pas le décor
   var list = [{suit:'H',rank:'K'},{suit:'C',rank:'Q'},{suit:'S',rank:'J'},{suit:'S',rank:'A'}];
@@ -207,13 +210,14 @@ function renderDeckChoice(){
   var peek = list.map(function(c){ return '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : '+esc(rankName(c.rank))+' de '+SUIT_NAME[c.suit]+'">'+cardHtml(Object.assign({ value:RANK_VALUE[c.rank] }, c), { size:'peek' })+'</button>'; }).join('')
     + (sel === shown ? '<button type="button" class="peek-btn" data-action="peek-zoom" aria-label="Voir en grand : le dos des cartes"><div class="card back peek"></div></button>' : '');
   deckTheme = shown;
+  // 1.22.1 : Noël en premier, puis le casino ; Halloween seulement en octobre
+  var decks = [];
+  if(!(gameDoc && miniOn(gameDoc))) decks.push(['noel', SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël']); // au casino, l'ambiance Casino remplace ce paquet
+  if(casinoVisible()) decks.push(['casino', '🎰 Casino de Fredo']);
+  decks.push(['cafe', 'Café Jacquet'], ['classic', 'Classique']); if(HALLO_SHOWN) decks.push(['hallo', '🎃 Halloween']);
   return '<div class="deck-choice"><strong>Tes cartes</strong><span class="seg">'
-    + (casinoVisible() ? '<button data-action="deck-set" data-deck="casino" aria-pressed="'+(sel==='casino')+'"'+(sel==='casino'?' class="on"':'')+'>🎰 Casino de Fredo</button>' : '')
-    + ((gameDoc && miniOn(gameDoc)) ? '' : '<button data-action="deck-set" data-deck="noel" aria-pressed="'+(sel==='noel')+'"'+(sel==='noel'?' class="on"':'')+'>'+(SEASON==='hiver' ? '❄️ Hiver' : '🎄 Noël')+'</button>') // au casino, l'ambiance Casino remplace ce paquet
-    + '<button data-action="deck-set" data-deck="cafe" aria-pressed="'+(sel==='cafe')+'"'+(sel==='cafe'?' class="on"':'')+'>Café Jacquet</button>'
-    + '<button data-action="deck-set" data-deck="hallo" aria-pressed="'+(sel==='hallo')+'"'+(sel==='hallo'?' class="on"':'')+'>🎃 Halloween</button>'
-    + '<button data-action="deck-set" data-deck="classic" aria-pressed="'+(sel==='classic')+'"'+(sel==='classic'?' class="on"':'')+'>Classique</button></span>'
-    + '<span class="deck-peek">'+peek+'</span><small class="peek-hint">Touche une carte pour la voir en grand</small></div>';
+    + decks.map(function(d){ var on = sel===d[0]; return '<button data-action="deck-set" data-deck="'+d[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+d[1]+'</button>'; }).join('')
+    + '</span><span class="deck-peek">'+peek+'</span><small class="peek-hint">Touche une carte pour la voir en grand</small></div>';
 }
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-action="deck-set"]') : null; if(!el) return;
