@@ -8,6 +8,11 @@ Le jeu suit le [versionnage sémantique](https://semver.org/lang/fr/) : **MAJEUR
 
 Avant la 1.0.0, les versions étaient de simples numéros (v1 à v79). Pour les comparer, un ancien numéro N vaut 0.N.0.
 
+## 1.21.0 — 23 décembre 2026
+- En mémoire de JM Depauw : l'as de cœur de tous les paquets (sauf Halloween) porte un grand cœur avec un mot écrit à la main, « En mémoire de JM Depauw, le plus grand joueur… et tricheur de tous les temps ».
+- Correction : une barre vide restait affichée sous la table pendant le tour des autres joueurs.
+- Correction : les consignes de la manche à l'aveugle étaient illisibles sur la neige du décor de Noël.
+
 ## 1.20.0 — 23 décembre 2026
 - Version d'hiver, automatique chaque année : décor et cartes de Noël du 1er décembre au 6 janvier (neige, guirlande, sapins, cadeaux, traîneau qui traverse l'accueil), puis décor d'hiver bleu jusqu'à fin février. Le paquet « Noël » est le paquet par défaut pendant la saison ; un paquet déjà choisi par le joueur est gardé en partie.
 - Accueil : le Mini casino n'est plus une grande tuile, il passe dans une petite section « Mini-jeux » en bas. Les tables de casino gardent leur ambiance. Hors saison, l'accueil reprend le paquet du joueur (Café Jacquet par défaut) au lieu du décor casino.

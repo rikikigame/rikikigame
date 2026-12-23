@@ -23,6 +23,7 @@
 @font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karla-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Sacramento';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sacramento-normal-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Sacramento';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sacramento-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/caveat-normal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   /* Rikiki — salon rétro : sable, bleu marine, rouge brique. Thème clair unique, choisi par le joueur. */
   :root{
     --sand:#EFE6D2;
@@ -1718,3 +1719,12 @@ html .card.trump:not(.back)::after, html .trump .card.trump-size::after{ content
 @keyframes nlGift1{ 0%, 33%{ opacity:0; transform:translateY(0); } 34%{ opacity:1; } 62%{ opacity:1; transform:translateY(92vh) rotate(-200deg); } 63%, 100%{ opacity:0; transform:translateY(92vh); } }
 @keyframes nlGift2{ 0%, 42%{ opacity:0; transform:translateY(0); } 43%{ opacity:1; } 71%{ opacity:1; transform:translateY(92vh) rotate(200deg); } 72%, 100%{ opacity:0; transform:translateY(92vh); } }
 @media (prefers-reduced-motion:reduce){ #noel-fx{ display:none; } .nl-lights, .nl-b0, .nl-b1{ animation:none; } }
+
+/* ===================== 1.21.0 : as de cœur en mémoire de JM Depauw (mot écrit à la main, rouge un peu plus foncé que le cœur) ===================== */
+.card .pip.ace-heart svg{ width:calc(var(--w) * 0.64); height:calc(var(--w) * 0.64); overflow:visible; }
+.ace-heart path{ fill:currentColor; }
+.ace-heart text{ fill:#6B1710; font-family:'Caveat', cursive; font-weight:700; text-anchor:middle; }
+/* 1.21.0 : pas de barre vide sous la table quand il n'y a rien à dire (la place est gardée, rien ne bouge) */
+.tv-felt:empty{ visibility:hidden; }
+/* 1.21.0 : les consignes sous la carte à l'aveugle restent lisibles sur la neige du décor */
+:root[data-deck="noel"] .hand-row.blind ~ p.muted{ position:relative; width:fit-content; max-width:100%; margin-left:auto !important; margin-right:auto !important; padding:3px 12px; border-radius:10px; background:rgba(8,20,16,0.82); color:#F6EFE2 !important; }
